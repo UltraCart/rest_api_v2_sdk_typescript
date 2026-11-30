@@ -151,11 +151,11 @@ export interface FraudApiInterface {
     insertFraudRule(requestParameters: InsertFraudRuleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FraudRuleResponse>;
 
     /**
-     * Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. 
+     * Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. Requests with an _offset of 10,000 or more return 400 Bad Request. 
      * @summary Search fraud rules
      * @param {FraudRuleSearchRequest} fraudRuleSearchRequest Fraud rule search request
      * @param {number} [limit] The maximum number of records to return on this one API call. (Maximum 200)
-     * @param {number} [offset] Pagination of the record set.  Offset is a zero based index.
+     * @param {number} [offset] Pagination of the record set.  Offset is a zero based index.  Must be less than 10,000.
      * @param {string} [sort] The sort order of the fraud rules.  See Sorting documentation for examples of using multiple values and sorting by ascending and descending.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -164,7 +164,7 @@ export interface FraudApiInterface {
     searchFraudRulesRaw(requestParameters: SearchFraudRulesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FraudRulesResponse>>;
 
     /**
-     * Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. 
+     * Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. Requests with an _offset of 10,000 or more return 400 Bad Request. 
      * Search fraud rules
      */
     searchFraudRules(requestParameters: SearchFraudRulesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FraudRulesResponse>;
@@ -385,7 +385,7 @@ export class FraudApi extends runtime.BaseAPI implements FraudApiInterface {
     }
 
     /**
-     * Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. 
+     * Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. Requests with an _offset of 10,000 or more return 400 Bad Request. 
      * Search fraud rules
      */
     async searchFraudRulesRaw(requestParameters: SearchFraudRulesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FraudRulesResponse>> {
@@ -432,7 +432,7 @@ export class FraudApi extends runtime.BaseAPI implements FraudApiInterface {
     }
 
     /**
-     * Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. 
+     * Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. Requests with an _offset of 10,000 or more return 400 Bad Request. 
      * Search fraud rules
      */
     async searchFraudRules(requestParameters: SearchFraudRulesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FraudRulesResponse> {

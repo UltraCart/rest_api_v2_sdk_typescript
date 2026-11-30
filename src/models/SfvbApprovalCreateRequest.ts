@@ -92,6 +92,12 @@ import {
     SfvbItemPricingRequestToJSON,
 } from './SfvbItemPricingRequest';
 import {
+    SfvbItemTranslationBatchRow,
+    SfvbItemTranslationBatchRowFromJSON,
+    SfvbItemTranslationBatchRowFromJSONTyped,
+    SfvbItemTranslationBatchRowToJSON,
+} from './SfvbItemTranslationBatchRow';
+import {
     SfvbItemVariationsRequest,
     SfvbItemVariationsRequestFromJSON,
     SfvbItemVariationsRequestFromJSONTyped,
@@ -213,6 +219,12 @@ export interface SfvbApprovalCreateRequest {
      */
     item_pricing?: SfvbItemPricingRequest;
     /**
+     * For item.translation_batch, exactly the rows the batch will send - the dry run's change rows, each with merchant_item_oid, field, language, text and current_sha256.  UltraCart keeps only their hash.
+     * @type {Array<SfvbItemTranslationBatchRow>}
+     * @memberof SfvbApprovalCreateRequest
+     */
+    item_translation_rows?: Array<SfvbItemTranslationBatchRow>;
+    /**
      * 
      * @type {SfvbItemVariationsRequest}
      * @memberof SfvbApprovalCreateRequest
@@ -293,6 +305,7 @@ export const SfvbApprovalCreateRequestActionEnum = {
     ItemPreorder: 'item.preorder',
     ItemVariations: 'item.variations',
     ItemDefaultPage: 'item.default_page',
+    ItemTranslationBatch: 'item.translation_batch',
     TwilioAccountDelete: 'twilio_account.delete',
     SendingDomainDelete: 'sending_domain.delete',
     SequenceStepDelete: 'sequence_step.delete',
@@ -351,6 +364,7 @@ export function SfvbApprovalCreateRequestFromJSONTyped(json: any, ignoreDiscrimi
         'item_preorder': !exists(json, 'item_preorder') ? undefined : SfvbItemPreorderRequestFromJSON(json['item_preorder']),
         'item_preorder_children': !exists(json, 'item_preorder_children') ? undefined : SfvbItemPreorderChildrenRequestFromJSON(json['item_preorder_children']),
         'item_pricing': !exists(json, 'item_pricing') ? undefined : SfvbItemPricingRequestFromJSON(json['item_pricing']),
+        'item_translation_rows': !exists(json, 'item_translation_rows') ? undefined : ((json['item_translation_rows'] as Array<any>).map(SfvbItemTranslationBatchRowFromJSON)),
         'item_variations': !exists(json, 'item_variations') ? undefined : SfvbItemVariationsRequestFromJSON(json['item_variations']),
         'params': !exists(json, 'params') ? undefined : SfvbApprovalParamsFromJSON(json['params']),
         'postcard_test_mail': !exists(json, 'postcard_test_mail') ? undefined : SfvbCommsTestPostcardRequestFromJSON(json['postcard_test_mail']),
@@ -386,6 +400,7 @@ export function SfvbApprovalCreateRequestToJSON(value?: SfvbApprovalCreateReques
         'item_preorder': SfvbItemPreorderRequestToJSON(value.item_preorder),
         'item_preorder_children': SfvbItemPreorderChildrenRequestToJSON(value.item_preorder_children),
         'item_pricing': SfvbItemPricingRequestToJSON(value.item_pricing),
+        'item_translation_rows': value.item_translation_rows === undefined ? undefined : ((value.item_translation_rows as Array<any>).map(SfvbItemTranslationBatchRowToJSON)),
         'item_variations': SfvbItemVariationsRequestToJSON(value.item_variations),
         'params': SfvbApprovalParamsToJSON(value.params),
         'postcard_test_mail': SfvbCommsTestPostcardRequestToJSON(value.postcard_test_mail),

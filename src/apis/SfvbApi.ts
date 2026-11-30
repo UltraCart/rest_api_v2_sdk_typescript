@@ -396,6 +396,18 @@ import {
     SfvbItemSeoRequest,
     SfvbItemSeoRequestFromJSON,
     SfvbItemSeoRequestToJSON,
+    SfvbItemTranslationBatchRequest,
+    SfvbItemTranslationBatchRequestFromJSON,
+    SfvbItemTranslationBatchRequestToJSON,
+    SfvbItemTranslationBatchResponse,
+    SfvbItemTranslationBatchResponseFromJSON,
+    SfvbItemTranslationBatchResponseToJSON,
+    SfvbItemTranslationWriteRequest,
+    SfvbItemTranslationWriteRequestFromJSON,
+    SfvbItemTranslationWriteRequestToJSON,
+    SfvbItemTranslationsResponse,
+    SfvbItemTranslationsResponseFromJSON,
+    SfvbItemTranslationsResponseToJSON,
     SfvbItemVariations,
     SfvbItemVariationsFromJSON,
     SfvbItemVariationsToJSON,
@@ -1075,6 +1087,11 @@ export interface DryRunSfvbItemDefaultPageRequest {
     itemDefaultPageRequest: SfvbItemDefaultPageRequest;
 }
 
+export interface DryRunSfvbItemTranslationBatchRequest {
+    storefrontOid: number;
+    itemTranslationBatchRequest: SfvbItemTranslationBatchRequest;
+}
+
 export interface DryRunSfvbRedirectDeleteRequest {
     storefrontOid: number;
     redirectDeleteRequest: SfvbRedirectDeleteRequest;
@@ -1429,6 +1446,13 @@ export interface GetSfvbItemRelatedRequest {
     storefrontOid: number;
     merchantItemId?: string;
     merchantItemOid?: number;
+}
+
+export interface GetSfvbItemTranslationsRequest {
+    storefrontOid: number;
+    merchantItemId?: string;
+    merchantItemOid?: number;
+    language?: string;
 }
 
 export interface GetSfvbItemVariationsRequest {
@@ -2095,6 +2119,12 @@ export interface PutSfvbItemSeoRequest {
     merchantItemOid?: number;
 }
 
+export interface PutSfvbItemTranslationRequest {
+    storefrontOid: number;
+    ifMatch: string;
+    itemTranslationWriteRequest: SfvbItemTranslationWriteRequest;
+}
+
 export interface PutSfvbItemVariationsRequest {
     storefrontOid: number;
     ifMatch: string;
@@ -2447,6 +2477,12 @@ export interface UpdateSfvbItemAttributeBatchRequest {
 export interface UpdateSfvbItemDefaultPageRequest {
     storefrontOid: number;
     itemDefaultPageRequest: SfvbItemDefaultPageRequest;
+    approvalId?: string;
+}
+
+export interface UpdateSfvbItemTranslationBatchRequest {
+    storefrontOid: number;
+    itemTranslationBatchRequest: SfvbItemTranslationBatchRequest;
     approvalId?: string;
 }
 
@@ -3428,6 +3464,23 @@ export interface SfvbApiInterface {
      * Check moving items\' default (canonical) pages
      */
     dryRunSfvbItemDefaultPage(requestParameters: DryRunSfvbItemDefaultPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemDefaultPageResponse>;
+
+    /**
+     * Checks up to 100 rows on up to 25 items and answers each as change, skipped_hand (a hand translation is already there, in the store shoppers see or in the item editor\'s), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+     * @summary Check hand translations across many items without storing them
+     * @param {number} storefrontOid 
+     * @param {SfvbItemTranslationBatchRequest} itemTranslationBatchRequest The rows
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SfvbApiInterface
+     */
+    dryRunSfvbItemTranslationBatchRaw(requestParameters: DryRunSfvbItemTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbItemTranslationBatchResponse>>;
+
+    /**
+     * Checks up to 100 rows on up to 25 items and answers each as change, skipped_hand (a hand translation is already there, in the store shoppers see or in the item editor\'s), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+     * Check hand translations across many items without storing them
+     */
+    dryRunSfvbItemTranslationBatch(requestParameters: DryRunSfvbItemTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemTranslationBatchResponse>;
 
     /**
      * Checks up to 5,000 rules by redirect_id and returns each one as deletable, stale (its hash_sha256 differs from the one sent) or not_found, with its current hash, source, target, status, type and note, and a plan_hash.  Writes nothing.  Rows may leave out hash_sha256; the result carries the current one to send when deleting. 
@@ -4644,6 +4697,25 @@ export interface SfvbApiInterface {
      * Read an item\'s related items
      */
     getSfvbItemRelated(requestParameters: GetSfvbItemRelatedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemRelated>;
+
+    /**
+     * For each of the two fields, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+     * @summary Read an item\'s title and extended description translations
+     * @param {number} storefrontOid 
+     * @param {string} [merchantItemId] 
+     * @param {number} [merchantItemOid] 
+     * @param {string} [language] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SfvbApiInterface
+     */
+    getSfvbItemTranslationsRaw(requestParameters: GetSfvbItemTranslationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbItemTranslationsResponse>>;
+
+    /**
+     * For each of the two fields, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+     * Read an item\'s title and extended description translations
+     */
+    getSfvbItemTranslations(requestParameters: GetSfvbItemTranslationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemTranslationsResponse>;
 
     /**
      * The variation axes, such as Size, with their options in the order shoppers see them, and every filled combination with the child item it sells and its quantity.  A combination not listed has no child, and storefronts show it as unavailable.  hash_sha256 goes back as If-Match on the update.  Address the parent by merchant_item_id or merchant_item_oid. 
@@ -6745,6 +6817,24 @@ export interface SfvbApiInterface {
     putSfvbItemSeo(requestParameters: PutSfvbItemSeoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemResponse>;
 
     /**
+     * Stores the text as a hand translation in the given language, the same way the item editor\'s translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items and sfvb_publish. 
+     * @summary Set or remove one hand translation of an item\'s title or extended description
+     * @param {number} storefrontOid 
+     * @param {string} ifMatch hash_sha256 from the last read of the item\&#39;s translations.  Required; 428 when absent, 412 when stale.
+     * @param {SfvbItemTranslationWriteRequest} itemTranslationWriteRequest The translation
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SfvbApiInterface
+     */
+    putSfvbItemTranslationRaw(requestParameters: PutSfvbItemTranslationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbItemTranslationsResponse>>;
+
+    /**
+     * Stores the text as a hand translation in the given language, the same way the item editor\'s translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items and sfvb_publish. 
+     * Set or remove one hand translation of an item\'s title or extended description
+     */
+    putSfvbItemTranslation(requestParameters: PutSfvbItemTranslationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemTranslationsResponse>;
+
+    /**
      * A list of changes applied in order - add_axis, remove_axis, rename_axis, add_option, remove_option, rename_option, reorder_options, set_default, set_default_text, set_option_multimedia and set_combination.  Every change is checked before anything is saved, and nothing the list doesn\'t mention changes.  Child items must already exist; create one with POST items/children.  Needs sfvb_publish when items are live and If-Match with the hash_sha256 from the read.  Removing an axis, removing an option whose combinations sell a child, or re-pointing or clearing a combination shoppers can buy today also needs the approval of the person who signed in the CLI - an approved item.variations request for this item and exactly this list.  Adding never does.  dry_run returns the planned variations, what each change does, and whether approval is needed. 
      * @summary Change an item\'s variations
      * @param {number} storefrontOid 
@@ -7782,6 +7872,24 @@ export interface SfvbApiInterface {
      * Move items\' default (canonical) pages
      */
     updateSfvbItemDefaultPage(requestParameters: UpdateSfvbItemDefaultPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemDefaultPageResponse>;
+
+    /**
+     * Stores exactly the change rows of a dry run, given its plan_hash, each with its merchant_item_oid and current_sha256, the same way the item editor\'s translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  A row that cannot be stored does not stop the others.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred, unchanged, to send again as a new batch.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items, sfvb_publish and the approval of the person who signed in the CLI, an approved item.translation_batch request for exactly these rows in the Approval-Id header. 
+     * @summary Store hand translations across many items in one call
+     * @param {number} storefrontOid 
+     * @param {SfvbItemTranslationBatchRequest} itemTranslationBatchRequest The dry run\&#39;s change rows and plan_hash
+     * @param {string} [approvalId] The approval_id of an approved item.translation_batch request for exactly these rows.  Required.  See POST /sfvb/approvals.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SfvbApiInterface
+     */
+    updateSfvbItemTranslationBatchRaw(requestParameters: UpdateSfvbItemTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbItemTranslationBatchResponse>>;
+
+    /**
+     * Stores exactly the change rows of a dry run, given its plan_hash, each with its merchant_item_oid and current_sha256, the same way the item editor\'s translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  A row that cannot be stored does not stop the others.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred, unchanged, to send again as a new batch.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items, sfvb_publish and the approval of the person who signed in the CLI, an approved item.translation_batch request for exactly these rows in the Approval-Id header. 
+     * Store hand translations across many items in one call
+     */
+    updateSfvbItemTranslationBatch(requestParameters: UpdateSfvbItemTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemTranslationBatchResponse>;
 
     /**
      * A full replace of the draft\'s fields.  Owner only.  Send the hash_sha256 you read as If-Match.  Every save increments revision_number; nothing other merchants see changes until the draft is published.  A changed fragment is re-scanned and its images copied again, and screenshot_stale tells you to retake the screenshot. 
@@ -10544,6 +10652,54 @@ export class SfvbApi extends runtime.BaseAPI implements SfvbApiInterface {
      */
     async dryRunSfvbItemDefaultPage(requestParameters: DryRunSfvbItemDefaultPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemDefaultPageResponse> {
         const response = await this.dryRunSfvbItemDefaultPageRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Checks up to 100 rows on up to 25 items and answers each as change, skipped_hand (a hand translation is already there, in the store shoppers see or in the item editor\'s), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+     * Check hand translations across many items without storing them
+     */
+    async dryRunSfvbItemTranslationBatchRaw(requestParameters: DryRunSfvbItemTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbItemTranslationBatchResponse>> {
+        if (requestParameters.storefrontOid === null || requestParameters.storefrontOid === undefined) {
+            throw new runtime.RequiredError('storefrontOid','Required parameter requestParameters.storefrontOid was null or undefined when calling dryRunSfvbItemTranslationBatch.');
+        }
+
+        if (requestParameters.itemTranslationBatchRequest === null || requestParameters.itemTranslationBatchRequest === undefined) {
+            throw new runtime.RequiredError('itemTranslationBatchRequest','Required parameter requestParameters.itemTranslationBatchRequest was null or undefined when calling dryRunSfvbItemTranslationBatch.');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json; charset=UTF-8';
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("ultraCartOauth", []);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-ultracart-simple-key"] = this.configuration.apiKey("x-ultracart-simple-key"); // ultraCartSimpleApiKey authentication
+        }
+
+        const response = await this.request({
+            path: `/sfvb/storefronts/{storefront_oid}/items/translations/batch/dry_run`.replace(`{${"storefront_oid"}}`, encodeURIComponent(String(requestParameters.storefrontOid))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SfvbItemTranslationBatchRequestToJSON(requestParameters.itemTranslationBatchRequest),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SfvbItemTranslationBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Checks up to 100 rows on up to 25 items and answers each as change, skipped_hand (a hand translation is already there, in the store shoppers see or in the item editor\'s), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+     * Check hand translations across many items without storing them
+     */
+    async dryRunSfvbItemTranslationBatch(requestParameters: DryRunSfvbItemTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemTranslationBatchResponse> {
+        const response = await this.dryRunSfvbItemTranslationBatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -13801,6 +13957,59 @@ export class SfvbApi extends runtime.BaseAPI implements SfvbApiInterface {
      */
     async getSfvbItemRelated(requestParameters: GetSfvbItemRelatedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemRelated> {
         const response = await this.getSfvbItemRelatedRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * For each of the two fields, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+     * Read an item\'s title and extended description translations
+     */
+    async getSfvbItemTranslationsRaw(requestParameters: GetSfvbItemTranslationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbItemTranslationsResponse>> {
+        if (requestParameters.storefrontOid === null || requestParameters.storefrontOid === undefined) {
+            throw new runtime.RequiredError('storefrontOid','Required parameter requestParameters.storefrontOid was null or undefined when calling getSfvbItemTranslations.');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters.merchantItemId !== undefined) {
+            queryParameters['merchant_item_id'] = requestParameters.merchantItemId;
+        }
+
+        if (requestParameters.merchantItemOid !== undefined) {
+            queryParameters['merchant_item_oid'] = requestParameters.merchantItemOid;
+        }
+
+        if (requestParameters.language !== undefined) {
+            queryParameters['language'] = requestParameters.language;
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("ultraCartOauth", []);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-ultracart-simple-key"] = this.configuration.apiKey("x-ultracart-simple-key"); // ultraCartSimpleApiKey authentication
+        }
+
+        const response = await this.request({
+            path: `/sfvb/storefronts/{storefront_oid}/items/translations`.replace(`{${"storefront_oid"}}`, encodeURIComponent(String(requestParameters.storefrontOid))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SfvbItemTranslationsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * For each of the two fields, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+     * Read an item\'s title and extended description translations
+     */
+    async getSfvbItemTranslations(requestParameters: GetSfvbItemTranslationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemTranslationsResponse> {
+        const response = await this.getSfvbItemTranslationsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -19664,6 +19873,62 @@ export class SfvbApi extends runtime.BaseAPI implements SfvbApiInterface {
     }
 
     /**
+     * Stores the text as a hand translation in the given language, the same way the item editor\'s translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items and sfvb_publish. 
+     * Set or remove one hand translation of an item\'s title or extended description
+     */
+    async putSfvbItemTranslationRaw(requestParameters: PutSfvbItemTranslationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbItemTranslationsResponse>> {
+        if (requestParameters.storefrontOid === null || requestParameters.storefrontOid === undefined) {
+            throw new runtime.RequiredError('storefrontOid','Required parameter requestParameters.storefrontOid was null or undefined when calling putSfvbItemTranslation.');
+        }
+
+        if (requestParameters.ifMatch === null || requestParameters.ifMatch === undefined) {
+            throw new runtime.RequiredError('ifMatch','Required parameter requestParameters.ifMatch was null or undefined when calling putSfvbItemTranslation.');
+        }
+
+        if (requestParameters.itemTranslationWriteRequest === null || requestParameters.itemTranslationWriteRequest === undefined) {
+            throw new runtime.RequiredError('itemTranslationWriteRequest','Required parameter requestParameters.itemTranslationWriteRequest was null or undefined when calling putSfvbItemTranslation.');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json; charset=UTF-8';
+
+        if (requestParameters.ifMatch !== undefined && requestParameters.ifMatch !== null) {
+            headerParameters['If-Match'] = String(requestParameters.ifMatch);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("ultraCartOauth", []);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-ultracart-simple-key"] = this.configuration.apiKey("x-ultracart-simple-key"); // ultraCartSimpleApiKey authentication
+        }
+
+        const response = await this.request({
+            path: `/sfvb/storefronts/{storefront_oid}/items/translations`.replace(`{${"storefront_oid"}}`, encodeURIComponent(String(requestParameters.storefrontOid))),
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SfvbItemTranslationWriteRequestToJSON(requestParameters.itemTranslationWriteRequest),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SfvbItemTranslationsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Stores the text as a hand translation in the given language, the same way the item editor\'s translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items and sfvb_publish. 
+     * Set or remove one hand translation of an item\'s title or extended description
+     */
+    async putSfvbItemTranslation(requestParameters: PutSfvbItemTranslationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemTranslationsResponse> {
+        const response = await this.putSfvbItemTranslationRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * A list of changes applied in order - add_axis, remove_axis, rename_axis, add_option, remove_option, rename_option, reorder_options, set_default, set_default_text, set_option_multimedia and set_combination.  Every change is checked before anything is saved, and nothing the list doesn\'t mention changes.  Child items must already exist; create one with POST items/children.  Needs sfvb_publish when items are live and If-Match with the hash_sha256 from the read.  Removing an axis, removing an option whose combinations sell a child, or re-pointing or clearing a combination shoppers can buy today also needs the approval of the person who signed in the CLI - an approved item.variations request for this item and exactly this list.  Adding never does.  dry_run returns the planned variations, what each change does, and whether approval is needed. 
      * Change an item\'s variations
      */
@@ -22734,6 +22999,58 @@ export class SfvbApi extends runtime.BaseAPI implements SfvbApiInterface {
      */
     async updateSfvbItemDefaultPage(requestParameters: UpdateSfvbItemDefaultPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemDefaultPageResponse> {
         const response = await this.updateSfvbItemDefaultPageRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Stores exactly the change rows of a dry run, given its plan_hash, each with its merchant_item_oid and current_sha256, the same way the item editor\'s translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  A row that cannot be stored does not stop the others.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred, unchanged, to send again as a new batch.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items, sfvb_publish and the approval of the person who signed in the CLI, an approved item.translation_batch request for exactly these rows in the Approval-Id header. 
+     * Store hand translations across many items in one call
+     */
+    async updateSfvbItemTranslationBatchRaw(requestParameters: UpdateSfvbItemTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbItemTranslationBatchResponse>> {
+        if (requestParameters.storefrontOid === null || requestParameters.storefrontOid === undefined) {
+            throw new runtime.RequiredError('storefrontOid','Required parameter requestParameters.storefrontOid was null or undefined when calling updateSfvbItemTranslationBatch.');
+        }
+
+        if (requestParameters.itemTranslationBatchRequest === null || requestParameters.itemTranslationBatchRequest === undefined) {
+            throw new runtime.RequiredError('itemTranslationBatchRequest','Required parameter requestParameters.itemTranslationBatchRequest was null or undefined when calling updateSfvbItemTranslationBatch.');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json; charset=UTF-8';
+
+        if (requestParameters.approvalId !== undefined && requestParameters.approvalId !== null) {
+            headerParameters['Approval-Id'] = String(requestParameters.approvalId);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("ultraCartOauth", []);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-ultracart-simple-key"] = this.configuration.apiKey("x-ultracart-simple-key"); // ultraCartSimpleApiKey authentication
+        }
+
+        const response = await this.request({
+            path: `/sfvb/storefronts/{storefront_oid}/items/translations/batch`.replace(`{${"storefront_oid"}}`, encodeURIComponent(String(requestParameters.storefrontOid))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SfvbItemTranslationBatchRequestToJSON(requestParameters.itemTranslationBatchRequest),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SfvbItemTranslationBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Stores exactly the change rows of a dry run, given its plan_hash, each with its merchant_item_oid and current_sha256, the same way the item editor\'s translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  A row that cannot be stored does not stop the others.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred, unchanged, to send again as a new batch.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items, sfvb_publish and the approval of the person who signed in the CLI, an approved item.translation_batch request for exactly these rows in the Approval-Id header. 
+     * Store hand translations across many items in one call
+     */
+    async updateSfvbItemTranslationBatch(requestParameters: UpdateSfvbItemTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemTranslationBatchResponse> {
+        const response = await this.updateSfvbItemTranslationBatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

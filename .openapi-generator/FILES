@@ -1191,6 +1191,14 @@ src/models/SfvbItemResponse.ts
 src/models/SfvbItemSeo.ts
 src/models/SfvbItemSeoRequest.ts
 src/models/SfvbItemTags.ts
+src/models/SfvbItemTranslation.ts
+src/models/SfvbItemTranslationBatchRequest.ts
+src/models/SfvbItemTranslationBatchResponse.ts
+src/models/SfvbItemTranslationBatchRow.ts
+src/models/SfvbItemTranslationBatchRowResult.ts
+src/models/SfvbItemTranslationField.ts
+src/models/SfvbItemTranslationWriteRequest.ts
+src/models/SfvbItemTranslationsResponse.ts
 src/models/SfvbItemVariationAxis.ts
 src/models/SfvbItemVariationChange.ts
 src/models/SfvbItemVariationChangeResult.ts
