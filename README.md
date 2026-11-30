@@ -1,12 +1,12 @@
 # UltraCart Typescript SDK
-## ultracart_rest_api_v2_typescript@4.1.261
+## ultracart_rest_api_v2_typescript@4.1.262
 
 Every API method call has a sample for every language SDK.  See https://github.com/UltraCart/sdk_samples
 
 Installation
 
 ```
-npm install ultracart_rest_api_v2_typescript@4.1.261 --save
+npm install ultracart_rest_api_v2_typescript@4.1.262 --save
 ```
 
 ```typescript
@@ -84,6 +84,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.262 | 11/30/2026 | sfvb internal testing |
 | 4.1.261 | 11/30/2026 | sfvb internal testing |
 | 4.1.260 | 11/24/2026 | order api - add sendUpdateBillingEmail and cancelOrderWithOptions, add rotating_transaction_gateway to processPayment request |
 | 4.1.259 | 11/24/2026 | sfvb internal testing |

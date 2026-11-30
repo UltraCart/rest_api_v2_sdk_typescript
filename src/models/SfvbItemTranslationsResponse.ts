@@ -33,7 +33,7 @@ export interface SfvbItemTranslationsResponse {
      */
     fields?: Array<SfvbItemTranslationField>;
     /**
-     * Over the English and every reported language of both fields.  Send it as If-Match to change a translation.
+     * Over the English and every enabled language of both fields, even when one language was asked for.  Send it as If-Match to change a translation.
      * @type {string}
      * @memberof SfvbItemTranslationsResponse
      */
