@@ -187,6 +187,12 @@ import {
     OrderUtmFromJSONTyped,
     OrderUtmToJSON,
 } from './OrderUtm';
+import {
+    OrderWorkflowTags,
+    OrderWorkflowTagsFromJSON,
+    OrderWorkflowTagsFromJSONTyped,
+    OrderWorkflowTagsToJSON,
+} from './OrderWorkflowTags';
 
 /**
  * 
@@ -434,6 +440,12 @@ export interface Order {
      * @memberof Order
      */
     utms?: Array<OrderUtm>;
+    /**
+     * 
+     * @type {OrderWorkflowTags}
+     * @memberof Order
+     */
+    workflow_tags?: OrderWorkflowTags;
 }
 
 
@@ -518,6 +530,7 @@ export function OrderFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ord
         'Tags': !exists(json, 'Tags') ? undefined : ((json['Tags'] as Array<any>).map(OrderTagFromJSON)),
         'taxes': !exists(json, 'taxes') ? undefined : OrderTaxesFromJSON(json['taxes']),
         'utms': !exists(json, 'utms') ? undefined : ((json['utms'] as Array<any>).map(OrderUtmFromJSON)),
+        'workflow_tags': !exists(json, 'workflow_tags') ? undefined : OrderWorkflowTagsFromJSON(json['workflow_tags']),
     };
 }
 
@@ -570,6 +583,7 @@ export function OrderToJSON(value?: Order | null): any {
         'Tags': value.Tags === undefined ? undefined : ((value.Tags as Array<any>).map(OrderTagToJSON)),
         'taxes': OrderTaxesToJSON(value.taxes),
         'utms': value.utms === undefined ? undefined : ((value.utms as Array<any>).map(OrderUtmToJSON)),
+        'workflow_tags': OrderWorkflowTagsToJSON(value.workflow_tags),
     };
 }
 

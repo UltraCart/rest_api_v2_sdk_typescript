@@ -33,6 +33,9 @@ import {
     AutoOrderItemCancelRequest,
     AutoOrderItemCancelRequestFromJSON,
     AutoOrderItemCancelRequestToJSON,
+    AutoOrderItemFrequencyUpdateRequest,
+    AutoOrderItemFrequencyUpdateRequestFromJSON,
+    AutoOrderItemFrequencyUpdateRequestToJSON,
     AutoOrderPaymentUpdateRequest,
     AutoOrderPaymentUpdateRequestFromJSON,
     AutoOrderPaymentUpdateRequestToJSON,
@@ -167,6 +170,13 @@ export interface UpdateAutoOrderItemAddOnsRequest {
     autoOrderOid: number;
     autoOrderItemOid: number;
     autoOrderAddOnsUpdateRequest: AutoOrderAddonItemsUpdateRequest;
+    expand?: string;
+}
+
+export interface UpdateAutoOrderItemFrequencyRequest {
+    autoOrderOid: number;
+    autoOrderItemOid: number;
+    autoOrderItemFrequencyUpdateRequest: AutoOrderItemFrequencyUpdateRequest;
     expand?: string;
 }
 
@@ -502,6 +512,25 @@ export interface AutoOrderApiInterface {
      * Update an auto order item add ons
      */
     updateAutoOrderItemAddOns(requestParameters: UpdateAutoOrderItemAddOnsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutoOrderResponse>;
+
+    /**
+     * Update the frequency of an existing auto order item.  Set fire_flow_trigger to true to fire the auto order frequency change flow trigger.  The item\'s last auto order step must repeat forever.  Returns the auto order based upon expansion 
+     * @summary Update an auto order item frequency
+     * @param {number} autoOrderOid The auto order oid to update.
+     * @param {number} autoOrderItemOid The auto order item oid to update.
+     * @param {AutoOrderItemFrequencyUpdateRequest} autoOrderItemFrequencyUpdateRequest Auto order item frequency update request
+     * @param {string} [expand] The object expansion to perform on the result.  See documentation for examples
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AutoOrderApiInterface
+     */
+    updateAutoOrderItemFrequencyRaw(requestParameters: UpdateAutoOrderItemFrequencyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutoOrderResponse>>;
+
+    /**
+     * Update the frequency of an existing auto order item.  Set fire_flow_trigger to true to fire the auto order frequency change flow trigger.  The item\'s last auto order step must repeat forever.  Returns the auto order based upon expansion 
+     * Update an auto order item frequency
+     */
+    updateAutoOrderItemFrequency(requestParameters: UpdateAutoOrderItemFrequencyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutoOrderResponse>;
 
     /**
      * Update an auto order item properties.  Returns the auto order based upon expansion 
@@ -1430,6 +1459,62 @@ export class AutoOrderApi extends runtime.BaseAPI implements AutoOrderApiInterfa
      */
     async updateAutoOrderItemAddOns(requestParameters: UpdateAutoOrderItemAddOnsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutoOrderResponse> {
         const response = await this.updateAutoOrderItemAddOnsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Update the frequency of an existing auto order item.  Set fire_flow_trigger to true to fire the auto order frequency change flow trigger.  The item\'s last auto order step must repeat forever.  Returns the auto order based upon expansion 
+     * Update an auto order item frequency
+     */
+    async updateAutoOrderItemFrequencyRaw(requestParameters: UpdateAutoOrderItemFrequencyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutoOrderResponse>> {
+        if (requestParameters.autoOrderOid === null || requestParameters.autoOrderOid === undefined) {
+            throw new runtime.RequiredError('autoOrderOid','Required parameter requestParameters.autoOrderOid was null or undefined when calling updateAutoOrderItemFrequency.');
+        }
+
+        if (requestParameters.autoOrderItemOid === null || requestParameters.autoOrderItemOid === undefined) {
+            throw new runtime.RequiredError('autoOrderItemOid','Required parameter requestParameters.autoOrderItemOid was null or undefined when calling updateAutoOrderItemFrequency.');
+        }
+
+        if (requestParameters.autoOrderItemFrequencyUpdateRequest === null || requestParameters.autoOrderItemFrequencyUpdateRequest === undefined) {
+            throw new runtime.RequiredError('autoOrderItemFrequencyUpdateRequest','Required parameter requestParameters.autoOrderItemFrequencyUpdateRequest was null or undefined when calling updateAutoOrderItemFrequency.');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters.expand !== undefined) {
+            queryParameters['_expand'] = requestParameters.expand;
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json; charset=UTF-8';
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("ultraCartOauth", ["auto_order_write"]);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-ultracart-simple-key"] = this.configuration.apiKey("x-ultracart-simple-key"); // ultraCartSimpleApiKey authentication
+        }
+
+        const response = await this.request({
+            path: `/auto_order/auto_orders/{auto_order_oid}/items/{auto_order_item_oid}/frequency`.replace(`{${"auto_order_oid"}}`, encodeURIComponent(String(requestParameters.autoOrderOid))).replace(`{${"auto_order_item_oid"}}`, encodeURIComponent(String(requestParameters.autoOrderItemOid))),
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: AutoOrderItemFrequencyUpdateRequestToJSON(requestParameters.autoOrderItemFrequencyUpdateRequest),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AutoOrderResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Update the frequency of an existing auto order item.  Set fire_flow_trigger to true to fire the auto order frequency change flow trigger.  The item\'s last auto order step must repeat forever.  Returns the auto order based upon expansion 
+     * Update an auto order item frequency
+     */
+    async updateAutoOrderItemFrequency(requestParameters: UpdateAutoOrderItemFrequencyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutoOrderResponse> {
+        const response = await this.updateAutoOrderItemFrequencyRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
