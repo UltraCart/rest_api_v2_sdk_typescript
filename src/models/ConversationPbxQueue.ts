@@ -213,6 +213,12 @@ export interface ConversationPbxQueue {
      */
     record_call?: boolean;
     /**
+     * If true, a call to this queue rings every available agent at the same time and the first to answer gets it. If false, agents are offered the call one at a time, longest idle first. Not allowed on a queue with an AI agent.
+     * @type {boolean}
+     * @memberof ConversationPbxQueue
+     */
+    ring_all_available_agents?: boolean;
+    /**
      * Say text when a customer enters queue
      * @type {string}
      * @memberof ConversationPbxQueue
@@ -355,6 +361,7 @@ export function ConversationPbxQueueFromJSONTyped(json: any, ignoreDiscriminator
         'no_agent_available_say_voice': !exists(json, 'no_agent_available_say_voice') ? undefined : json['no_agent_available_say_voice'],
         'play_audio_uuid': !exists(json, 'play_audio_uuid') ? undefined : json['play_audio_uuid'],
         'record_call': !exists(json, 'record_call') ? undefined : json['record_call'],
+        'ring_all_available_agents': !exists(json, 'ring_all_available_agents') ? undefined : json['ring_all_available_agents'],
         'say': !exists(json, 'say') ? undefined : json['say'],
         'say_voice': !exists(json, 'say_voice') ? undefined : json['say_voice'],
         'twilio_taskrouter_workflow_sid': !exists(json, 'twilio_taskrouter_workflow_sid') ? undefined : json['twilio_taskrouter_workflow_sid'],
@@ -408,6 +415,7 @@ export function ConversationPbxQueueToJSON(value?: ConversationPbxQueue | null):
         'no_agent_available_say_voice': value.no_agent_available_say_voice,
         'play_audio_uuid': value.play_audio_uuid,
         'record_call': value.record_call,
+        'ring_all_available_agents': value.ring_all_available_agents,
         'say': value.say,
         'say_voice': value.say_voice,
         'twilio_taskrouter_workflow_sid': value.twilio_taskrouter_workflow_sid,
