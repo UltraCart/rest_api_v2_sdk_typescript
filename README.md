@@ -1,12 +1,12 @@
 # UltraCart Typescript SDK
-## ultracart_rest_api_v2_typescript@4.1.264
+## ultracart_rest_api_v2_typescript@4.1.265
 
 Every API method call has a sample for every language SDK.  See https://github.com/UltraCart/sdk_samples
 
 Installation
 
 ```
-npm install ultracart_rest_api_v2_typescript@4.1.264 --save
+npm install ultracart_rest_api_v2_typescript@4.1.265 --save
 ```
 
 ```typescript
@@ -84,6 +84,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.265 | 12/04/2026 | sfvb internal testing |
 | 4.1.264 | 12/03/2026 | conversation - queue ring_all_available_agents attribute |
 | 4.1.263 | 12/01/2026 | auto order update frequency method and order.workflow tags |
 | 4.1.262 | 11/30/2026 | sfvb internal testing |

@@ -75,6 +75,12 @@ export interface ConversationVirtualAgentCapabilities {
      */
     generate_coupon?: boolean;
     /**
+     * Permission flag to allow this Agent, when handling a Zoho Desk ticket that asks to cancel or skip, to hold subscription items that would rebill before staff have had one full business day with the ticket.
+     * @type {boolean}
+     * @memberof ConversationVirtualAgentCapabilities
+     */
+    hold_imminent_rebill?: boolean;
+    /**
      * 
      * @type {boolean}
      * @memberof ConversationVirtualAgentCapabilities
@@ -188,6 +194,7 @@ export function ConversationVirtualAgentCapabilitiesFromJSONTyped(json: any, ign
         'custom_collections': !exists(json, 'custom_collections') ? undefined : ((json['custom_collections'] as Array<any>).map(ConversationVirtualAgentCapabilityCustomCollectionFromJSON)),
         'delay_subscription': !exists(json, 'delay_subscription') ? undefined : json['delay_subscription'],
         'generate_coupon': !exists(json, 'generate_coupon') ? undefined : json['generate_coupon'],
+        'hold_imminent_rebill': !exists(json, 'hold_imminent_rebill') ? undefined : json['hold_imminent_rebill'],
         'lookup_order_information': !exists(json, 'lookup_order_information') ? undefined : json['lookup_order_information'],
         'lookup_subscription_information': !exists(json, 'lookup_subscription_information') ? undefined : json['lookup_subscription_information'],
         'open_support_ticket': !exists(json, 'open_support_ticket') ? undefined : json['open_support_ticket'],
@@ -219,6 +226,7 @@ export function ConversationVirtualAgentCapabilitiesToJSON(value?: ConversationV
         'custom_collections': value.custom_collections === undefined ? undefined : ((value.custom_collections as Array<any>).map(ConversationVirtualAgentCapabilityCustomCollectionToJSON)),
         'delay_subscription': value.delay_subscription,
         'generate_coupon': value.generate_coupon,
+        'hold_imminent_rebill': value.hold_imminent_rebill,
         'lookup_order_information': value.lookup_order_information,
         'lookup_subscription_information': value.lookup_subscription_information,
         'open_support_ticket': value.open_support_ticket,
