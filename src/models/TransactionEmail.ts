@@ -111,6 +111,36 @@ export interface TransactionEmail {
      */
     size?: string;
     /**
+     * SMS message body.  Supports the same handlebar variables as the email template.
+     * @type {string}
+     * @memberof TransactionEmail
+     */
+    sms_content?: string;
+    /**
+     * True if an SMS message should be sent for this notification.  Defaults to false.  If omitted on update, the SMS settings are left unchanged.
+     * @type {boolean}
+     * @memberof TransactionEmail
+     */
+    sms_enabled?: boolean;
+    /**
+     * The uuid of the Twilio account used to send the SMS message
+     * @type {string}
+     * @memberof TransactionEmail
+     */
+    sms_esp_twilio_uuid?: string;
+    /**
+     * The Twilio phone number (E.164 format) the SMS message is sent from
+     * @type {string}
+     * @memberof TransactionEmail
+     */
+    sms_phone_number?: string;
+    /**
+     * True if this notification can send SMS messages
+     * @type {boolean}
+     * @memberof TransactionEmail
+     */
+    sms_supported?: boolean;
+    /**
      * Internal identifier used to store and retrieve template from filesystem
      * @type {number}
      * @memberof TransactionEmail
@@ -183,6 +213,11 @@ export function TransactionEmailFromJSONTyped(json: any, ignoreDiscriminator: bo
         'options': !exists(json, 'options') ? undefined : ((json['options'] as Array<any>).map(TransactionEmailOptionFromJSON)),
         'path': !exists(json, 'path') ? undefined : json['path'],
         'size': !exists(json, 'size') ? undefined : json['size'],
+        'sms_content': !exists(json, 'sms_content') ? undefined : json['sms_content'],
+        'sms_enabled': !exists(json, 'sms_enabled') ? undefined : json['sms_enabled'],
+        'sms_esp_twilio_uuid': !exists(json, 'sms_esp_twilio_uuid') ? undefined : json['sms_esp_twilio_uuid'],
+        'sms_phone_number': !exists(json, 'sms_phone_number') ? undefined : json['sms_phone_number'],
+        'sms_supported': !exists(json, 'sms_supported') ? undefined : json['sms_supported'],
         'store_front_fs_directory_oid': !exists(json, 'store_front_fs_directory_oid') ? undefined : json['store_front_fs_directory_oid'],
         'store_front_fs_file_oid': !exists(json, 'store_front_fs_file_oid') ? undefined : json['store_front_fs_file_oid'],
         'subject': !exists(json, 'subject') ? undefined : json['subject'],
@@ -215,6 +250,11 @@ export function TransactionEmailToJSON(value?: TransactionEmail | null): any {
         'options': value.options === undefined ? undefined : ((value.options as Array<any>).map(TransactionEmailOptionToJSON)),
         'path': value.path,
         'size': value.size,
+        'sms_content': value.sms_content,
+        'sms_enabled': value.sms_enabled,
+        'sms_esp_twilio_uuid': value.sms_esp_twilio_uuid,
+        'sms_phone_number': value.sms_phone_number,
+        'sms_supported': value.sms_supported,
         'store_front_fs_directory_oid': value.store_front_fs_directory_oid,
         'store_front_fs_file_oid': value.store_front_fs_file_oid,
         'subject': value.subject,

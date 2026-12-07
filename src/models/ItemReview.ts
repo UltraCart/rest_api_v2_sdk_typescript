@@ -50,6 +50,12 @@ export interface ItemReview {
      */
     merchant_reply?: string;
     /**
+     * Date/time the merchant reply was last changed
+     * @type {string}
+     * @memberof ItemReview
+     */
+    merchant_reply_dts?: string;
+    /**
      * 
      * @type {string}
      * @memberof ItemReview
@@ -287,6 +293,7 @@ export function ItemReviewFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'helperful_no_votes': !exists(json, 'helperful_no_votes') ? undefined : json['helperful_no_votes'],
         'helpful_yes_votes': !exists(json, 'helpful_yes_votes') ? undefined : json['helpful_yes_votes'],
         'merchant_reply': !exists(json, 'merchant_reply') ? undefined : json['merchant_reply'],
+        'merchant_reply_dts': !exists(json, 'merchant_reply_dts') ? undefined : json['merchant_reply_dts'],
         'order_id': !exists(json, 'order_id') ? undefined : json['order_id'],
         'overall': !exists(json, 'overall') ? undefined : json['overall'],
         'rating_name1': !exists(json, 'rating_name1') ? undefined : json['rating_name1'],
@@ -337,6 +344,7 @@ export function ItemReviewToJSON(value?: ItemReview | null): any {
         'helperful_no_votes': value.helperful_no_votes,
         'helpful_yes_votes': value.helpful_yes_votes,
         'merchant_reply': value.merchant_reply,
+        'merchant_reply_dts': value.merchant_reply_dts,
         'order_id': value.order_id,
         'overall': value.overall,
         'rating_name1': value.rating_name1,
