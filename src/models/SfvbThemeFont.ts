@@ -39,6 +39,12 @@ export interface SfvbThemeFont {
      */
     size?: string;
     /**
+     * CSS font style, normal or italic.  Empty means the theme decides.  Applied wherever the slot's family and weight apply.
+     * @type {string}
+     * @memberof SfvbThemeFont
+     */
+    style?: SfvbThemeFontStyleEnum;
+    /**
      * CSS font weight, for example 400 or bold.  Empty means the theme decides.
      * @type {string}
      * @memberof SfvbThemeFont
@@ -46,6 +52,17 @@ export interface SfvbThemeFont {
     weight?: string;
 }
 
+
+
+/**
+ * @export
+ */
+export const SfvbThemeFontStyleEnum = {
+    Empty: '',
+    Normal: 'normal',
+    Italic: 'italic'
+} as const;
+export type SfvbThemeFontStyleEnum = typeof SfvbThemeFontStyleEnum[keyof typeof SfvbThemeFontStyleEnum];
 
 
 /**
@@ -69,6 +86,7 @@ export function SfvbThemeFontFromJSONTyped(json: any, ignoreDiscriminator: boole
         
         'families': !exists(json, 'families') ? undefined : ((json['families'] as Array<any>).map(SfvbThemeFontFamilyFromJSON)),
         'size': !exists(json, 'size') ? undefined : json['size'],
+        'style': !exists(json, 'style') ? undefined : json['style'],
         'weight': !exists(json, 'weight') ? undefined : json['weight'],
     };
 }
@@ -84,6 +102,7 @@ export function SfvbThemeFontToJSON(value?: SfvbThemeFont | null): any {
         
         'families': value.families === undefined ? undefined : ((value.families as Array<any>).map(SfvbThemeFontFamilyToJSON)),
         'size': value.size,
+        'style': value.style,
         'weight': value.weight,
     };
 }
