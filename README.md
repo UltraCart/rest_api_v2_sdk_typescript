@@ -1,12 +1,12 @@
 # UltraCart Typescript SDK
-## ultracart_rest_api_v2_typescript@4.1.267
+## ultracart_rest_api_v2_typescript@4.1.268
 
 Every API method call has a sample for every language SDK.  See https://github.com/UltraCart/sdk_samples
 
 Installation
 
 ```
-npm install ultracart_rest_api_v2_typescript@4.1.267 --save
+npm install ultracart_rest_api_v2_typescript@4.1.268 --save
 ```
 
 ```typescript
@@ -84,6 +84,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.268 | 12/11/2026 | customer api - expose signup storefront oid and hostname |
 | 4.1.267 | 12/08/2026 | sfvb internal testing |
 | 4.1.266 | 12/07/2026 | review commented dts field |
 | 4.1.265 | 12/04/2026 | sfvb internal testing |

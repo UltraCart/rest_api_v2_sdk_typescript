@@ -465,6 +465,18 @@ export interface Customer {
      */
     signup_dts?: string;
     /**
+     * StoreFront host name the customer signed up through (wholesale signup)
+     * @type {string}
+     * @memberof Customer
+     */
+    signup_storefront_host_name?: string;
+    /**
+     * StoreFront oid the customer signed up through (wholesale signup)
+     * @type {number}
+     * @memberof Customer
+     */
+    signup_storefront_oid?: number;
+    /**
      * Software entitlements owned by this customer
      * @type {Array<CustomerSoftwareEntitlement>}
      * @memberof Customer
@@ -609,6 +621,8 @@ export function CustomerFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         'send_signup_notification': !exists(json, 'send_signup_notification') ? undefined : json['send_signup_notification'],
         'shipping': !exists(json, 'shipping') ? undefined : ((json['shipping'] as Array<any>).map(CustomerShippingFromJSON)),
         'signup_dts': !exists(json, 'signup_dts') ? undefined : json['signup_dts'],
+        'signup_storefront_host_name': !exists(json, 'signup_storefront_host_name') ? undefined : json['signup_storefront_host_name'],
+        'signup_storefront_oid': !exists(json, 'signup_storefront_oid') ? undefined : json['signup_storefront_oid'],
         'software_entitlements': !exists(json, 'software_entitlements') ? undefined : ((json['software_entitlements'] as Array<any>).map(CustomerSoftwareEntitlementFromJSON)),
         'suppress_buysafe': !exists(json, 'suppress_buysafe') ? undefined : json['suppress_buysafe'],
         'tags': !exists(json, 'tags') ? undefined : ((json['tags'] as Array<any>).map(CustomerTagFromJSON)),
@@ -688,6 +702,8 @@ export function CustomerToJSON(value?: Customer | null): any {
         'send_signup_notification': value.send_signup_notification,
         'shipping': value.shipping === undefined ? undefined : ((value.shipping as Array<any>).map(CustomerShippingToJSON)),
         'signup_dts': value.signup_dts,
+        'signup_storefront_host_name': value.signup_storefront_host_name,
+        'signup_storefront_oid': value.signup_storefront_oid,
         'software_entitlements': value.software_entitlements === undefined ? undefined : ((value.software_entitlements as Array<any>).map(CustomerSoftwareEntitlementToJSON)),
         'suppress_buysafe': value.suppress_buysafe,
         'tags': value.tags === undefined ? undefined : ((value.tags as Array<any>).map(CustomerTagToJSON)),
