@@ -32,6 +32,12 @@ export interface SfvbStorefront {
      */
     host_name?: string;
     /**
+     * True when the storefront is locked, so the public sees the coming soon page.  Left out means false.  The merchant locks and unlocks it in the admin, on the StoreFront General tab.  The unlock password is never returned.
+     * @type {boolean}
+     * @memberof SfvbStorefront
+     */
+    locked?: boolean;
+    /**
      * StoreFront oid.
      * @type {number}
      * @memberof SfvbStorefront
@@ -62,6 +68,7 @@ export function SfvbStorefrontFromJSONTyped(json: any, ignoreDiscriminator: bool
         
         'active_theme_oid': !exists(json, 'active_theme_oid') ? undefined : json['active_theme_oid'],
         'host_name': !exists(json, 'host_name') ? undefined : json['host_name'],
+        'locked': !exists(json, 'locked') ? undefined : json['locked'],
         'storefront_oid': !exists(json, 'storefront_oid') ? undefined : json['storefront_oid'],
     };
 }
@@ -77,6 +84,7 @@ export function SfvbStorefrontToJSON(value?: SfvbStorefront | null): any {
         
         'active_theme_oid': value.active_theme_oid,
         'host_name': value.host_name,
+        'locked': value.locked,
         'storefront_oid': value.storefront_oid,
     };
 }

@@ -44,7 +44,7 @@ export interface SfvbRedirectRequest {
      */
     source?: string;
     /**
-     * Updates only.  301 turns an admin rule into a permanent redirect.  Leave empty to keep the rule's status.  New rules are always 301.
+     * 301 (permanent) or 302 (temporary).  On a create, left out means 301.  On an update, left out keeps the rule's status, and 301 or 302 switches it.  A rewrite can't be written here.
      * @type {string}
      * @memberof SfvbRedirectRequest
      */

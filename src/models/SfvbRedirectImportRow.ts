@@ -38,6 +38,12 @@ export interface SfvbRedirectImportRow {
      */
     source?: string;
     /**
+     * 301 (permanent) or 302 (temporary).  Left out means 301.
+     * @type {string}
+     * @memberof SfvbRedirectImportRow
+     */
+    status?: string;
+    /**
      * Where to send it.
      * @type {string}
      * @memberof SfvbRedirectImportRow
@@ -69,6 +75,7 @@ export function SfvbRedirectImportRowFromJSONTyped(json: any, ignoreDiscriminato
         'exclude_from_sitemap': !exists(json, 'exclude_from_sitemap') ? undefined : json['exclude_from_sitemap'],
         'note': !exists(json, 'note') ? undefined : json['note'],
         'source': !exists(json, 'source') ? undefined : json['source'],
+        'status': !exists(json, 'status') ? undefined : json['status'],
         'target': !exists(json, 'target') ? undefined : json['target'],
     };
 }
@@ -85,6 +92,7 @@ export function SfvbRedirectImportRowToJSON(value?: SfvbRedirectImportRow | null
         'exclude_from_sitemap': value.exclude_from_sitemap,
         'note': value.note,
         'source': value.source,
+        'status': value.status,
         'target': value.target,
     };
 }
