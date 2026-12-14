@@ -20,6 +20,12 @@ import { exists, mapValues } from '../runtime';
  */
 export interface SfvbRedirectDeleteRowResult {
     /**
+     * True when the rule's source is left out of the generated sitemap, for a backup.  Left out means false.
+     * @type {boolean}
+     * @memberof SfvbRedirectDeleteRowResult
+     */
+    exclude_from_sitemap?: boolean;
+    /**
      * The rule's current hash.  Absent when not_found.
      * @type {string}
      * @memberof SfvbRedirectDeleteRowResult
@@ -102,6 +108,7 @@ export function SfvbRedirectDeleteRowResultFromJSONTyped(json: any, ignoreDiscri
     }
     return {
         
+        'exclude_from_sitemap': !exists(json, 'exclude_from_sitemap') ? undefined : json['exclude_from_sitemap'],
         'hash_sha256': !exists(json, 'hash_sha256') ? undefined : json['hash_sha256'],
         'note': !exists(json, 'note') ? undefined : json['note'],
         'redirect_id': !exists(json, 'redirect_id') ? undefined : json['redirect_id'],
@@ -122,6 +129,7 @@ export function SfvbRedirectDeleteRowResultToJSON(value?: SfvbRedirectDeleteRowR
     }
     return {
         
+        'exclude_from_sitemap': value.exclude_from_sitemap,
         'hash_sha256': value.hash_sha256,
         'note': value.note,
         'redirect_id': value.redirect_id,
