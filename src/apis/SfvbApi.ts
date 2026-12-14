@@ -4699,8 +4699,8 @@ export interface SfvbApiInterface {
     getSfvbItemRelated(requestParameters: GetSfvbItemRelatedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemRelated>;
 
     /**
-     * For each of the two fields, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
-     * @summary Read an item\'s title and extended description translations
+     * For the title, the extended description and each text or HTML attribute with a value (field is the word attribute, a colon and the attribute\'s name), the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  An attribute\'s translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N. 
+     * @summary Read an item\'s title, extended description and text attribute translations
      * @param {number} storefrontOid 
      * @param {string} [merchantItemId] 
      * @param {number} [merchantItemOid] 
@@ -4712,8 +4712,8 @@ export interface SfvbApiInterface {
     getSfvbItemTranslationsRaw(requestParameters: GetSfvbItemTranslationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbItemTranslationsResponse>>;
 
     /**
-     * For each of the two fields, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
-     * Read an item\'s title and extended description translations
+     * For the title, the extended description and each text or HTML attribute with a value (field is the word attribute, a colon and the attribute\'s name), the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  An attribute\'s translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N. 
+     * Read an item\'s title, extended description and text attribute translations
      */
     getSfvbItemTranslations(requestParameters: GetSfvbItemTranslationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemTranslationsResponse>;
 
@@ -6817,8 +6817,8 @@ export interface SfvbApiInterface {
     putSfvbItemSeo(requestParameters: PutSfvbItemSeoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemResponse>;
 
     /**
-     * Stores the text as a hand translation in the given language, the same way the item editor\'s translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items and sfvb_publish. 
-     * @summary Set or remove one hand translation of an item\'s title or extended description
+     * Stores the text as a hand translation in the given language, the same way the item editor\'s translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  A text or HTML attribute without a translated text instance gets one, as the storefront would assign on first render.  Needs Edit Items and sfvb_publish. 
+     * @summary Set or remove one hand translation of an item\'s title, extended description or text attribute
      * @param {number} storefrontOid 
      * @param {string} ifMatch hash_sha256 from the last read of the item\&#39;s translations.  Required; 428 when absent, 412 when stale.
      * @param {SfvbItemTranslationWriteRequest} itemTranslationWriteRequest The translation
@@ -6829,8 +6829,8 @@ export interface SfvbApiInterface {
     putSfvbItemTranslationRaw(requestParameters: PutSfvbItemTranslationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbItemTranslationsResponse>>;
 
     /**
-     * Stores the text as a hand translation in the given language, the same way the item editor\'s translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items and sfvb_publish. 
-     * Set or remove one hand translation of an item\'s title or extended description
+     * Stores the text as a hand translation in the given language, the same way the item editor\'s translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  A text or HTML attribute without a translated text instance gets one, as the storefront would assign on first render.  Needs Edit Items and sfvb_publish. 
+     * Set or remove one hand translation of an item\'s title, extended description or text attribute
      */
     putSfvbItemTranslation(requestParameters: PutSfvbItemTranslationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemTranslationsResponse>;
 
@@ -13961,8 +13961,8 @@ export class SfvbApi extends runtime.BaseAPI implements SfvbApiInterface {
     }
 
     /**
-     * For each of the two fields, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
-     * Read an item\'s title and extended description translations
+     * For the title, the extended description and each text or HTML attribute with a value (field is the word attribute, a colon and the attribute\'s name), the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  An attribute\'s translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N. 
+     * Read an item\'s title, extended description and text attribute translations
      */
     async getSfvbItemTranslationsRaw(requestParameters: GetSfvbItemTranslationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbItemTranslationsResponse>> {
         if (requestParameters.storefrontOid === null || requestParameters.storefrontOid === undefined) {
@@ -14005,8 +14005,8 @@ export class SfvbApi extends runtime.BaseAPI implements SfvbApiInterface {
     }
 
     /**
-     * For each of the two fields, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
-     * Read an item\'s title and extended description translations
+     * For the title, the extended description and each text or HTML attribute with a value (field is the word attribute, a colon and the attribute\'s name), the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  An attribute\'s translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N. 
+     * Read an item\'s title, extended description and text attribute translations
      */
     async getSfvbItemTranslations(requestParameters: GetSfvbItemTranslationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemTranslationsResponse> {
         const response = await this.getSfvbItemTranslationsRaw(requestParameters, initOverrides);
@@ -19873,8 +19873,8 @@ export class SfvbApi extends runtime.BaseAPI implements SfvbApiInterface {
     }
 
     /**
-     * Stores the text as a hand translation in the given language, the same way the item editor\'s translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items and sfvb_publish. 
-     * Set or remove one hand translation of an item\'s title or extended description
+     * Stores the text as a hand translation in the given language, the same way the item editor\'s translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  A text or HTML attribute without a translated text instance gets one, as the storefront would assign on first render.  Needs Edit Items and sfvb_publish. 
+     * Set or remove one hand translation of an item\'s title, extended description or text attribute
      */
     async putSfvbItemTranslationRaw(requestParameters: PutSfvbItemTranslationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbItemTranslationsResponse>> {
         if (requestParameters.storefrontOid === null || requestParameters.storefrontOid === undefined) {
@@ -19920,8 +19920,8 @@ export class SfvbApi extends runtime.BaseAPI implements SfvbApiInterface {
     }
 
     /**
-     * Stores the text as a hand translation in the given language, the same way the item editor\'s translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items and sfvb_publish. 
-     * Set or remove one hand translation of an item\'s title or extended description
+     * Stores the text as a hand translation in the given language, the same way the item editor\'s translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  A text or HTML attribute without a translated text instance gets one, as the storefront would assign on first render.  Needs Edit Items and sfvb_publish. 
+     * Set or remove one hand translation of an item\'s title, extended description or text attribute
      */
     async putSfvbItemTranslation(requestParameters: PutSfvbItemTranslationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemTranslationsResponse> {
         const response = await this.putSfvbItemTranslationRaw(requestParameters, initOverrides);

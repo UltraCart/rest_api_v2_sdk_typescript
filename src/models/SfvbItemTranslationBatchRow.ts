@@ -26,11 +26,11 @@ export interface SfvbItemTranslationBatchRow {
      */
     current_sha256?: string;
     /**
-     * title or extended_description.
+     * title, extended_description, or the word attribute, a colon and an attribute's name, for a text or HTML item attribute.  An attribute's translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.
      * @type {string}
      * @memberof SfvbItemTranslationBatchRow
      */
-    field?: SfvbItemTranslationBatchRowFieldEnum;
+    field?: string;
     /**
      * The language code.  To apply, send the code the dry run answered.
      * @type {string}
@@ -57,16 +57,6 @@ export interface SfvbItemTranslationBatchRow {
     text?: string;
 }
 
-
-
-/**
- * @export
- */
-export const SfvbItemTranslationBatchRowFieldEnum = {
-    Title: 'title',
-    ExtendedDescription: 'extended_description'
-} as const;
-export type SfvbItemTranslationBatchRowFieldEnum = typeof SfvbItemTranslationBatchRowFieldEnum[keyof typeof SfvbItemTranslationBatchRowFieldEnum];
 
 
 /**

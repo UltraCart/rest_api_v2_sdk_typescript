@@ -33,11 +33,11 @@ export interface SfvbItemTranslationField {
      */
     english_text?: string;
     /**
-     * title or extended_description.
+     * title, extended_description, or the word attribute, a colon and an attribute's name, for a text or HTML item attribute.  An attribute's translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.
      * @type {string}
      * @memberof SfvbItemTranslationField
      */
-    field?: SfvbItemTranslationFieldFieldEnum;
+    field?: string;
     /**
      * One entry per language, in the order of languages.
      * @type {Array<SfvbItemTranslation>}
@@ -46,16 +46,6 @@ export interface SfvbItemTranslationField {
     translations?: Array<SfvbItemTranslation>;
 }
 
-
-
-/**
- * @export
- */
-export const SfvbItemTranslationFieldFieldEnum = {
-    Title: 'title',
-    ExtendedDescription: 'extended_description'
-} as const;
-export type SfvbItemTranslationFieldFieldEnum = typeof SfvbItemTranslationFieldFieldEnum[keyof typeof SfvbItemTranslationFieldFieldEnum];
 
 
 /**

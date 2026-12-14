@@ -20,11 +20,11 @@ import { exists, mapValues } from '../runtime';
  */
 export interface SfvbItemTranslationWriteRequest {
     /**
-     * title or extended_description.
+     * title, extended_description, or the word attribute, a colon and an attribute's name, for a text or HTML item attribute.  An attribute's translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.
      * @type {string}
      * @memberof SfvbItemTranslationWriteRequest
      */
-    field?: SfvbItemTranslationWriteRequestFieldEnum;
+    field?: string;
     /**
      * The language code, such as CHI, or its two-letter code.  Must be enabled on the storefront.
      * @type {string}
@@ -51,16 +51,6 @@ export interface SfvbItemTranslationWriteRequest {
     text?: string;
 }
 
-
-
-/**
- * @export
- */
-export const SfvbItemTranslationWriteRequestFieldEnum = {
-    Title: 'title',
-    ExtendedDescription: 'extended_description'
-} as const;
-export type SfvbItemTranslationWriteRequestFieldEnum = typeof SfvbItemTranslationWriteRequestFieldEnum[keyof typeof SfvbItemTranslationWriteRequestFieldEnum];
 
 
 /**
