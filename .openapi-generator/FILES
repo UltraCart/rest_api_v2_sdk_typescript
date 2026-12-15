@@ -1108,6 +1108,7 @@ src/models/SfvbElementsResponse.ts
 src/models/SfvbEmail.ts
 src/models/SfvbEmailRenderRequest.ts
 src/models/SfvbEmailRenderResponse.ts
+src/models/SfvbEmailRenderSms.ts
 src/models/SfvbEmailReviewRequest.ts
 src/models/SfvbEmailUpdateRequest.ts
 src/models/SfvbErrorDetail.ts
@@ -1409,6 +1410,7 @@ src/models/SfvbTransactionalEmailResponse.ts
 src/models/SfvbTransactionalEmailUpdateRequest.ts
 src/models/SfvbTransactionalEmailsResponse.ts
 src/models/SfvbTransactionalSender.ts
+src/models/SfvbTransactionalSms.ts
 src/models/SfvbUpsellItemLogic.ts
 src/models/SfvbUpsellItemLogicItem.ts
 src/models/SfvbUpsellOffer.ts

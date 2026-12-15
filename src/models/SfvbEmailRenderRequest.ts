@@ -43,6 +43,12 @@ export interface SfvbEmailRenderRequest {
      * @memberof SfvbEmailRenderRequest
      */
     order_id?: string;
+    /**
+     * For a transactional email, a draft text message to render instead of the saved one.  Nothing is saved.
+     * @type {string}
+     * @memberof SfvbEmailRenderRequest
+     */
+    sms_content?: string;
 }
 
 
@@ -70,6 +76,7 @@ export function SfvbEmailRenderRequestFromJSONTyped(json: any, ignoreDiscriminat
         'cjson': !exists(json, 'cjson') ? undefined : json['cjson'],
         'customer_name': !exists(json, 'customer_name') ? undefined : json['customer_name'],
         'order_id': !exists(json, 'order_id') ? undefined : json['order_id'],
+        'sms_content': !exists(json, 'sms_content') ? undefined : json['sms_content'],
     };
 }
 
@@ -86,6 +93,7 @@ export function SfvbEmailRenderRequestToJSON(value?: SfvbEmailRenderRequest | nu
         'cjson': value.cjson,
         'customer_name': value.customer_name,
         'order_id': value.order_id,
+        'sms_content': value.sms_content,
     };
 }
 

@@ -57,6 +57,24 @@ export interface SfvbTransactionalEmailUpdateRequest {
      */
     sending_user?: string;
     /**
+     * The text message, using only this notification's tokens.
+     * @type {string}
+     * @memberof SfvbTransactionalEmailUpdateRequest
+     */
+    sms_content?: string;
+    /**
+     * True to send the text message, false to stop.  Turning it on with no number uses the storefront's SMS number, and with no message saves the stock one.
+     * @type {boolean}
+     * @memberof SfvbTransactionalEmailUpdateRequest
+     */
+    sms_enabled?: boolean;
+    /**
+     * A phone number (E.164) on the account's Twilio account to send the text from.
+     * @type {string}
+     * @memberof SfvbTransactionalEmailUpdateRequest
+     */
+    sms_phone_number?: string;
+    /**
      * The subject line, 1 to 150 characters.
      * @type {string}
      * @memberof SfvbTransactionalEmailUpdateRequest
@@ -90,6 +108,9 @@ export function SfvbTransactionalEmailUpdateRequestFromJSONTyped(json: any, igno
         'sending_domain_uuid': !exists(json, 'sending_domain_uuid') ? undefined : json['sending_domain_uuid'],
         'sending_name': !exists(json, 'sending_name') ? undefined : json['sending_name'],
         'sending_user': !exists(json, 'sending_user') ? undefined : json['sending_user'],
+        'sms_content': !exists(json, 'sms_content') ? undefined : json['sms_content'],
+        'sms_enabled': !exists(json, 'sms_enabled') ? undefined : json['sms_enabled'],
+        'sms_phone_number': !exists(json, 'sms_phone_number') ? undefined : json['sms_phone_number'],
         'subject': !exists(json, 'subject') ? undefined : json['subject'],
     };
 }
@@ -108,6 +129,9 @@ export function SfvbTransactionalEmailUpdateRequestToJSON(value?: SfvbTransactio
         'sending_domain_uuid': value.sending_domain_uuid,
         'sending_name': value.sending_name,
         'sending_user': value.sending_user,
+        'sms_content': value.sms_content,
+        'sms_enabled': value.sms_enabled,
+        'sms_phone_number': value.sms_phone_number,
         'subject': value.subject,
     };
 }

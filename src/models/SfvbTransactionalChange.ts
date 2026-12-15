@@ -20,7 +20,7 @@ import { exists, mapValues } from '../runtime';
  */
 export interface SfvbTransactionalChange {
     /**
-     * subject, option, sending_domain_uuid, sending_user or sending_name.
+     * subject, option, sending_domain_uuid, sending_user, sending_name, sms_enabled, sms_phone_number or sms_content.
      * @type {string}
      * @memberof SfvbTransactionalChange
      */

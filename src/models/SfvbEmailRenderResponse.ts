@@ -14,6 +14,12 @@
 
 import { exists, mapValues } from '../runtime';
 import {
+    SfvbEmailRenderSms,
+    SfvbEmailRenderSmsFromJSON,
+    SfvbEmailRenderSmsFromJSONTyped,
+    SfvbEmailRenderSmsToJSON,
+} from './SfvbEmailRenderSms';
+import {
     SfvbErrorDetail,
     SfvbErrorDetailFromJSON,
     SfvbErrorDetailFromJSONTyped,
@@ -62,6 +68,12 @@ export interface SfvbEmailRenderResponse {
      * @memberof SfvbEmailRenderResponse
      */
     preview_text?: string;
+    /**
+     * 
+     * @type {SfvbEmailRenderSms}
+     * @memberof SfvbEmailRenderResponse
+     */
+    sms?: SfvbEmailRenderSms;
     /**
      * The subject line.
      * @type {string}
@@ -114,6 +126,7 @@ export function SfvbEmailRenderResponseFromJSONTyped(json: any, ignoreDiscrimina
         'order_id': !exists(json, 'order_id') ? undefined : json['order_id'],
         'order_source': !exists(json, 'order_source') ? undefined : json['order_source'],
         'preview_text': !exists(json, 'preview_text') ? undefined : json['preview_text'],
+        'sms': !exists(json, 'sms') ? undefined : SfvbEmailRenderSmsFromJSON(json['sms']),
         'subject': !exists(json, 'subject') ? undefined : json['subject'],
         'text': !exists(json, 'text') ? undefined : json['text'],
         'validation': !exists(json, 'validation') ? undefined : SfvbValidationResponseFromJSON(json['validation']),
@@ -135,6 +148,7 @@ export function SfvbEmailRenderResponseToJSON(value?: SfvbEmailRenderResponse | 
         'order_id': value.order_id,
         'order_source': value.order_source,
         'preview_text': value.preview_text,
+        'sms': SfvbEmailRenderSmsToJSON(value.sms),
         'subject': value.subject,
         'text': value.text,
         'validation': SfvbValidationResponseToJSON(value.validation),

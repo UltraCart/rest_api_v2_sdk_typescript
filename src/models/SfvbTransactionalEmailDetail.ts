@@ -25,6 +25,12 @@ import {
     SfvbTransactionalSenderFromJSONTyped,
     SfvbTransactionalSenderToJSON,
 } from './SfvbTransactionalSender';
+import {
+    SfvbTransactionalSms,
+    SfvbTransactionalSmsFromJSON,
+    SfvbTransactionalSmsFromJSONTyped,
+    SfvbTransactionalSmsToJSON,
+} from './SfvbTransactionalSms';
 
 /**
  * 
@@ -45,7 +51,7 @@ export interface SfvbTransactionalEmailDetail {
      */
     file_name?: string;
     /**
-     * The hash of the subject, the options and the sender.  Send it as If-Match to change them.
+     * The hash of the subject, the options, the sender and the text message.  Send it as If-Match to change them.
      * @type {string}
      * @memberof SfvbTransactionalEmailDetail
      */
@@ -68,6 +74,12 @@ export interface SfvbTransactionalEmailDetail {
      * @memberof SfvbTransactionalEmailDetail
      */
     sender_shared_with?: Array<string>;
+    /**
+     * 
+     * @type {SfvbTransactionalSms}
+     * @memberof SfvbTransactionalEmailDetail
+     */
+    sms?: SfvbTransactionalSms;
     /**
      * The subject line.
      * @type {string}
@@ -103,6 +115,7 @@ export function SfvbTransactionalEmailDetailFromJSONTyped(json: any, ignoreDiscr
         'name': !exists(json, 'name') ? undefined : json['name'],
         'sender': !exists(json, 'sender') ? undefined : SfvbTransactionalSenderFromJSON(json['sender']),
         'sender_shared_with': !exists(json, 'sender_shared_with') ? undefined : json['sender_shared_with'],
+        'sms': !exists(json, 'sms') ? undefined : SfvbTransactionalSmsFromJSON(json['sms']),
         'subject': !exists(json, 'subject') ? undefined : json['subject'],
     };
 }
@@ -122,6 +135,7 @@ export function SfvbTransactionalEmailDetailToJSON(value?: SfvbTransactionalEmai
         'name': value.name,
         'sender': SfvbTransactionalSenderToJSON(value.sender),
         'sender_shared_with': value.sender_shared_with,
+        'sms': SfvbTransactionalSmsToJSON(value.sms),
         'subject': value.subject,
     };
 }
