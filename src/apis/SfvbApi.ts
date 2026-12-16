@@ -1549,6 +1549,7 @@ export interface GetSfvbNotFoundSummaryRequest {
 export interface GetSfvbOrderPageViewHistoryRequest {
     storefrontOid: number;
     orderId: string;
+    approvalId?: string;
 }
 
 export interface GetSfvbPageRequest {
@@ -5033,6 +5034,7 @@ export interface SfvbApiInterface {
      * @summary Read an order\'s page view history and the analytics provider events of its session
      * @param {number} storefrontOid 
      * @param {string} orderId 
+     * @param {string} [approvalId] The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SfvbApiInterface
@@ -14916,6 +14918,10 @@ export class SfvbApi extends runtime.BaseAPI implements SfvbApiInterface {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters.approvalId !== undefined && requestParameters.approvalId !== null) {
+            headerParameters['Approval-Id'] = String(requestParameters.approvalId);
+        }
 
         if (this.configuration && this.configuration.accessToken) {
             // oauth required
