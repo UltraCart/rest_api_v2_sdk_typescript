@@ -495,6 +495,9 @@ import {
     SfvbNotFoundSummary,
     SfvbNotFoundSummaryFromJSON,
     SfvbNotFoundSummaryToJSON,
+    SfvbOrderPageViewHistoryResponse,
+    SfvbOrderPageViewHistoryResponseFromJSON,
+    SfvbOrderPageViewHistoryResponseToJSON,
     SfvbPageAttributeUpdateRequest,
     SfvbPageAttributeUpdateRequestFromJSON,
     SfvbPageAttributeUpdateRequestToJSON,
@@ -1541,6 +1544,11 @@ export interface GetSfvbNotFoundPageRequest {
 
 export interface GetSfvbNotFoundSummaryRequest {
     storefrontOid: number;
+}
+
+export interface GetSfvbOrderPageViewHistoryRequest {
+    storefrontOid: number;
+    orderId: string;
 }
 
 export interface GetSfvbPageRequest {
@@ -5019,6 +5027,23 @@ export interface SfvbApiInterface {
      * The 404 log\'s trend
      */
     getSfvbNotFoundSummary(requestParameters: GetSfvbNotFoundSummaryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbNotFoundSummary>;
+
+    /**
+     * The pages the shopper viewed before buying, in time order, with any upsell closer rows, and one entry per analytics provider event (platform and event id) with its browser pixel and server to server legs, status, response or skip reason, value, currency, items and identity checks.  The order must have been placed on this storefront, and the signed-in user needs the Review Order permission.  Provider events are complete only for sessions from December 1 2026.  Without customer details, page paths keep only marketing parameters, the referrer is its host and payloads are masked; identity_checks still say whether each provider received the order\'s own email and phone.  With an approved order.pii_read naming the order in the Approval-Id header, everything is returned exactly as recorded, including the customer\'s email; the approval covers any number of reads for one hour and each read is audited. 
+     * @summary Read an order\'s page view history and the analytics provider events of its session
+     * @param {number} storefrontOid 
+     * @param {string} orderId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SfvbApiInterface
+     */
+    getSfvbOrderPageViewHistoryRaw(requestParameters: GetSfvbOrderPageViewHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbOrderPageViewHistoryResponse>>;
+
+    /**
+     * The pages the shopper viewed before buying, in time order, with any upsell closer rows, and one entry per analytics provider event (platform and event id) with its browser pixel and server to server legs, status, response or skip reason, value, currency, items and identity checks.  The order must have been placed on this storefront, and the signed-in user needs the Review Order permission.  Provider events are complete only for sessions from December 1 2026.  Without customer details, page paths keep only marketing parameters, the referrer is its host and payloads are masked; identity_checks still say whether each provider received the order\'s own email and phone.  With an approved order.pii_read naming the order in the Approval-Id header, everything is returned exactly as recorded, including the customer\'s email; the approval covers any number of reads for one hour and each read is audited. 
+     * Read an order\'s page view history and the analytics provider events of its session
+     */
+    getSfvbOrderPageViewHistory(requestParameters: GetSfvbOrderPageViewHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbOrderPageViewHistoryResponse>;
 
     /**
      * What the pageattribute and pageimage elements render for this page.  These are not in any file, which is why a page folder can be empty and its elements still render something.  Attributes and image codes a template declares but nothing has set are included, so the response describes what the page can show rather than only what has been saved.  Name the page by path or by catalog_group_oid, not both.  The oid is the id the page list and menu reads return, and it stays the same when the page moves. 
@@ -14872,6 +14897,51 @@ export class SfvbApi extends runtime.BaseAPI implements SfvbApiInterface {
      */
     async getSfvbNotFoundSummary(requestParameters: GetSfvbNotFoundSummaryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbNotFoundSummary> {
         const response = await this.getSfvbNotFoundSummaryRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * The pages the shopper viewed before buying, in time order, with any upsell closer rows, and one entry per analytics provider event (platform and event id) with its browser pixel and server to server legs, status, response or skip reason, value, currency, items and identity checks.  The order must have been placed on this storefront, and the signed-in user needs the Review Order permission.  Provider events are complete only for sessions from December 1 2026.  Without customer details, page paths keep only marketing parameters, the referrer is its host and payloads are masked; identity_checks still say whether each provider received the order\'s own email and phone.  With an approved order.pii_read naming the order in the Approval-Id header, everything is returned exactly as recorded, including the customer\'s email; the approval covers any number of reads for one hour and each read is audited. 
+     * Read an order\'s page view history and the analytics provider events of its session
+     */
+    async getSfvbOrderPageViewHistoryRaw(requestParameters: GetSfvbOrderPageViewHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbOrderPageViewHistoryResponse>> {
+        if (requestParameters.storefrontOid === null || requestParameters.storefrontOid === undefined) {
+            throw new runtime.RequiredError('storefrontOid','Required parameter requestParameters.storefrontOid was null or undefined when calling getSfvbOrderPageViewHistory.');
+        }
+
+        if (requestParameters.orderId === null || requestParameters.orderId === undefined) {
+            throw new runtime.RequiredError('orderId','Required parameter requestParameters.orderId was null or undefined when calling getSfvbOrderPageViewHistory.');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("ultraCartOauth", []);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-ultracart-simple-key"] = this.configuration.apiKey("x-ultracart-simple-key"); // ultraCartSimpleApiKey authentication
+        }
+
+        const response = await this.request({
+            path: `/sfvb/storefronts/{storefront_oid}/orders/{order_id}/page_view_history`.replace(`{${"storefront_oid"}}`, encodeURIComponent(String(requestParameters.storefrontOid))).replace(`{${"order_id"}}`, encodeURIComponent(String(requestParameters.orderId))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SfvbOrderPageViewHistoryResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The pages the shopper viewed before buying, in time order, with any upsell closer rows, and one entry per analytics provider event (platform and event id) with its browser pixel and server to server legs, status, response or skip reason, value, currency, items and identity checks.  The order must have been placed on this storefront, and the signed-in user needs the Review Order permission.  Provider events are complete only for sessions from December 1 2026.  Without customer details, page paths keep only marketing parameters, the referrer is its host and payloads are masked; identity_checks still say whether each provider received the order\'s own email and phone.  With an approved order.pii_read naming the order in the Approval-Id header, everything is returned exactly as recorded, including the customer\'s email; the approval covers any number of reads for one hour and each read is audited. 
+     * Read an order\'s page view history and the analytics provider events of its session
+     */
+    async getSfvbOrderPageViewHistory(requestParameters: GetSfvbOrderPageViewHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbOrderPageViewHistoryResponse> {
+        const response = await this.getSfvbOrderPageViewHistoryRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

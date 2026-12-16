@@ -1257,6 +1257,12 @@ src/models/SfvbNotFoundHit.ts
 src/models/SfvbNotFoundPage.ts
 src/models/SfvbNotFoundResponse.ts
 src/models/SfvbNotFoundSummary.ts
+src/models/SfvbOrderAnalyticsEvent.ts
+src/models/SfvbOrderIdentityCheck.ts
+src/models/SfvbOrderPageView.ts
+src/models/SfvbOrderPageViewHistoryResponse.ts
+src/models/SfvbOrderPageViewHistorySummary.ts
+src/models/SfvbOrderPageViewParam.ts
 src/models/SfvbPageAttribute.ts
 src/models/SfvbPageAttributeUpdate.ts
 src/models/SfvbPageAttributeUpdateRequest.ts

@@ -98,6 +98,12 @@ export interface SfvbApprovalParams {
      */
     new_path?: string;
     /**
+     * For order.pii_read, the orders whose customer details the AI agent may read, up to 25, all placed on the approval's storefront.  The approval covers any number of reads of them for one hour.
+     * @type {Array<string>}
+     * @memberof SfvbApprovalParams
+     */
+    order_ids?: Array<string>;
+    /**
      * For page.move, how many pages move, the page itself included, when it was requested.  Set by the server.
      * @type {number}
      * @memberof SfvbApprovalParams
@@ -245,6 +251,7 @@ export function SfvbApprovalParamsFromJSONTyped(json: any, ignoreDiscriminator: 
         'item_count': !exists(json, 'item_count') ? undefined : json['item_count'],
         'merchant_item_oid': !exists(json, 'merchant_item_oid') ? undefined : json['merchant_item_oid'],
         'new_path': !exists(json, 'new_path') ? undefined : json['new_path'],
+        'order_ids': !exists(json, 'order_ids') ? undefined : json['order_ids'],
         'pages_moved': !exists(json, 'pages_moved') ? undefined : json['pages_moved'],
         'path': !exists(json, 'path') ? undefined : json['path'],
         'redirect_old_url': !exists(json, 'redirect_old_url') ? undefined : json['redirect_old_url'],
@@ -287,6 +294,7 @@ export function SfvbApprovalParamsToJSON(value?: SfvbApprovalParams | null): any
         'item_count': value.item_count,
         'merchant_item_oid': value.merchant_item_oid,
         'new_path': value.new_path,
+        'order_ids': value.order_ids,
         'pages_moved': value.pages_moved,
         'path': value.path,
         'redirect_old_url': value.redirect_old_url,
