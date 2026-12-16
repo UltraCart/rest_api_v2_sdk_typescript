@@ -339,7 +339,8 @@ export const SfvbApprovalCreateRequestActionEnum = {
     FlowBackfill: 'flow.backfill',
     PageMove: 'page.move',
     StorefrontCacheFlush: 'storefront_cache.flush',
-    CliLocation: 'cli.location'
+    CliLocation: 'cli.location',
+    ContentTranslationBatch: 'content.translation_batch'
 } as const;
 export type SfvbApprovalCreateRequestActionEnum = typeof SfvbApprovalCreateRequestActionEnum[keyof typeof SfvbApprovalCreateRequestActionEnum];
 

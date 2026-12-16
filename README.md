@@ -1,12 +1,12 @@
 # UltraCart Typescript SDK
-## ultracart_rest_api_v2_typescript@4.1.273
+## ultracart_rest_api_v2_typescript@4.1.274
 
 Every API method call has a sample for every language SDK.  See https://github.com/UltraCart/sdk_samples
 
 Installation
 
 ```
-npm install ultracart_rest_api_v2_typescript@4.1.273 --save
+npm install ultracart_rest_api_v2_typescript@4.1.274 --save
 ```
 
 ```typescript
@@ -84,6 +84,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.274 | 12/16/2026 | sfvb internal testing |
 | 4.1.273 | 12/16/2026 | sfvb internal testing |
 | 4.1.272 | 12/15/2026 | storefront cli - transactional sms related methods |
 | 4.1.271 | 12/14/2026 | sfvb cli - support for 302 redirects and locked storefront indicator |
