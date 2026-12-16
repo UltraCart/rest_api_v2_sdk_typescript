@@ -195,6 +195,18 @@ import {
     SfvbContainerWriteRequest,
     SfvbContainerWriteRequestFromJSON,
     SfvbContainerWriteRequestToJSON,
+    SfvbContentTranslationBatchRequest,
+    SfvbContentTranslationBatchRequestFromJSON,
+    SfvbContentTranslationBatchRequestToJSON,
+    SfvbContentTranslationBatchResponse,
+    SfvbContentTranslationBatchResponseFromJSON,
+    SfvbContentTranslationBatchResponseToJSON,
+    SfvbContentTranslationWriteRequest,
+    SfvbContentTranslationWriteRequestFromJSON,
+    SfvbContentTranslationWriteRequestToJSON,
+    SfvbContentTranslationsResponse,
+    SfvbContentTranslationsResponseFromJSON,
+    SfvbContentTranslationsResponseToJSON,
     SfvbDocsGap,
     SfvbDocsGapFromJSON,
     SfvbDocsGapToJSON,
@@ -1077,6 +1089,11 @@ export interface DownloadSfvbFileRequest {
     path?: string;
 }
 
+export interface DryRunSfvbBlogPostTranslationBatchRequest {
+    storefrontOid: number;
+    contentTranslationBatchRequest: SfvbContentTranslationBatchRequest;
+}
+
 export interface DryRunSfvbItemAttributeBatchRequest {
     storefrontOid: number;
     itemAttributeBatchRequest: SfvbItemAttributeBatchRequest;
@@ -1090,6 +1107,11 @@ export interface DryRunSfvbItemDefaultPageRequest {
 export interface DryRunSfvbItemTranslationBatchRequest {
     storefrontOid: number;
     itemTranslationBatchRequest: SfvbItemTranslationBatchRequest;
+}
+
+export interface DryRunSfvbPageTranslationBatchRequest {
+    storefrontOid: number;
+    contentTranslationBatchRequest: SfvbContentTranslationBatchRequest;
 }
 
 export interface DryRunSfvbRedirectDeleteRequest {
@@ -1196,6 +1218,12 @@ export interface GetSfvbApprovalRequest {
 export interface GetSfvbBlogPostRequest {
     storefrontOid: number;
     blogPostOid: number;
+}
+
+export interface GetSfvbBlogPostTranslationsRequest {
+    storefrontOid: number;
+    blogPostOid: number;
+    language?: string;
 }
 
 export interface GetSfvbCampaignRequest {
@@ -1534,6 +1562,12 @@ export interface GetSfvbPageItemsRequest {
 export interface GetSfvbPageSelectorsRequest {
     storefrontOid: number;
     path: string;
+}
+
+export interface GetSfvbPageTranslationsRequest {
+    storefrontOid: number;
+    path?: string;
+    language?: string;
 }
 
 export interface GetSfvbPostcardTrackingRequest {
@@ -2012,6 +2046,13 @@ export interface PublishSfvbLibraryEntryRequest {
     publishRequest: SfvbLibraryPublishRequest;
 }
 
+export interface PutSfvbBlogPostTranslationRequest {
+    storefrontOid: number;
+    blogPostOid: number;
+    ifMatch: string;
+    blogPostTranslationWriteRequest: SfvbContentTranslationWriteRequest;
+}
+
 export interface PutSfvbContainerRequest {
     storefrontOid: number;
     ownerType: string;
@@ -2163,6 +2204,12 @@ export interface PutSfvbPageSettingsRequest {
     storefrontOid: number;
     path: string;
     pageSettingsRequest: SfvbPageSettingsRequest;
+}
+
+export interface PutSfvbPageTranslationRequest {
+    storefrontOid: number;
+    ifMatch: string;
+    pageTranslationWriteRequest: SfvbContentTranslationWriteRequest;
 }
 
 export interface PutSfvbPreviewSessionRequest {
@@ -2388,6 +2435,12 @@ export interface UpdateSfvbBlogPostRequest {
     blogPostRequest: SfvbBlogPostRequest;
 }
 
+export interface UpdateSfvbBlogPostTranslationBatchRequest {
+    storefrontOid: number;
+    contentTranslationBatchRequest: SfvbContentTranslationBatchRequest;
+    approvalId?: string;
+}
+
 export interface UpdateSfvbCampaignRequest {
     storefrontOid: number;
     campaignUuid: string;
@@ -2491,6 +2544,12 @@ export interface UpdateSfvbLibraryEntryRequest {
     libraryOid: number;
     ifMatch: string;
     libraryEntry: SfvbLibraryEntryRequest;
+}
+
+export interface UpdateSfvbPageTranslationBatchRequest {
+    storefrontOid: number;
+    contentTranslationBatchRequest: SfvbContentTranslationBatchRequest;
+    approvalId?: string;
 }
 
 export interface UpdateSfvbRedirectRequest {
@@ -3432,6 +3491,23 @@ export interface SfvbApiInterface {
     downloadSfvbFile(requestParameters: DownloadSfvbFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
 
     /**
+     * Checks up to 100 rows on up to 25 blog posts and answers each as change, skipped_hand (a hand translation is already there), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing. 
+     * @summary Check hand translations across many blog posts without storing them
+     * @param {number} storefrontOid 
+     * @param {SfvbContentTranslationBatchRequest} contentTranslationBatchRequest The rows
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SfvbApiInterface
+     */
+    dryRunSfvbBlogPostTranslationBatchRaw(requestParameters: DryRunSfvbBlogPostTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbContentTranslationBatchResponse>>;
+
+    /**
+     * Checks up to 100 rows on up to 25 blog posts and answers each as change, skipped_hand (a hand translation is already there), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing. 
+     * Check hand translations across many blog posts without storing them
+     */
+    dryRunSfvbBlogPostTranslationBatch(requestParameters: DryRunSfvbBlogPostTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbContentTranslationBatchResponse>;
+
+    /**
      * Checks up to 2,000 rows on up to 200 items, each with the single attribute update\'s checks, and answers every row as change, unchanged, stale (expected_value differs from the current value), not_found or invalid, with the current value and its current_sha256, plus a plan_hash over the change rows.  Writes nothing.  SEO attributes are refused; a batch never touches them or any attribute it does not name. 
      * @summary Check attribute changes across many items without writing them
      * @param {number} storefrontOid 
@@ -3481,6 +3557,23 @@ export interface SfvbApiInterface {
      * Check hand translations across many items without storing them
      */
     dryRunSfvbItemTranslationBatch(requestParameters: DryRunSfvbItemTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemTranslationBatchResponse>;
+
+    /**
+     * Checks up to 100 rows on up to 25 pages and answers each as change, skipped_hand (a hand translation is already there), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing. 
+     * @summary Check hand translations across many pages without storing them
+     * @param {number} storefrontOid 
+     * @param {SfvbContentTranslationBatchRequest} contentTranslationBatchRequest The rows
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SfvbApiInterface
+     */
+    dryRunSfvbPageTranslationBatchRaw(requestParameters: DryRunSfvbPageTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbContentTranslationBatchResponse>>;
+
+    /**
+     * Checks up to 100 rows on up to 25 pages and answers each as change, skipped_hand (a hand translation is already there), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing. 
+     * Check hand translations across many pages without storing them
+     */
+    dryRunSfvbPageTranslationBatch(requestParameters: DryRunSfvbPageTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbContentTranslationBatchResponse>;
 
     /**
      * Checks up to 5,000 rules by redirect_id and returns each one as deletable, stale (its hash_sha256 differs from the one sent) or not_found, with its current hash, source, target, status, type and note, and a plan_hash.  Writes nothing.  Rows may leave out hash_sha256; the result carries the current one to send when deleting. 
@@ -3842,6 +3935,24 @@ export interface SfvbApiInterface {
      * Read a blog post
      */
     getSfvbBlogPost(requestParameters: GetSfvbBlogPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbBlogPostDetail>;
+
+    /**
+     * For the title, body and excerpt, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the admin\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change. 
+     * @summary Read a blog post\'s title, body and excerpt translations
+     * @param {number} storefrontOid 
+     * @param {number} blogPostOid 
+     * @param {string} [language] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SfvbApiInterface
+     */
+    getSfvbBlogPostTranslationsRaw(requestParameters: GetSfvbBlogPostTranslationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbContentTranslationsResponse>>;
+
+    /**
+     * For the title, body and excerpt, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the admin\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change. 
+     * Read a blog post\'s title, body and excerpt translations
+     */
+    getSfvbBlogPostTranslations(requestParameters: GetSfvbBlogPostTranslationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbContentTranslationsResponse>;
 
     /**
      * One campaign, the same object as its list entry, with its emails and postcards in step order.  A deleted campaign is returned with deleted true. 
@@ -4977,6 +5088,24 @@ export interface SfvbApiInterface {
      * Read a page\'s selectors
      */
     getSfvbPageSelectors(requestParameters: GetSfvbPageSelectorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbPageSelectors>;
+
+    /**
+     * For the title, the description and each text or HTML page attribute with a value (field is the word attribute, a colon and the attribute\'s name), the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the admin\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  A page attribute\'s translation shows only where the template renders it with getAttributeI18N. 
+     * @summary Read a page\'s title, description and text attribute translations
+     * @param {number} storefrontOid 
+     * @param {string} [path] 
+     * @param {string} [language] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SfvbApiInterface
+     */
+    getSfvbPageTranslationsRaw(requestParameters: GetSfvbPageTranslationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbContentTranslationsResponse>>;
+
+    /**
+     * For the title, the description and each text or HTML page attribute with a value (field is the word attribute, a colon and the attribute\'s name), the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the admin\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  A page attribute\'s translation shows only where the template renders it with getAttributeI18N. 
+     * Read a page\'s title, description and text attribute translations
+     */
+    getSfvbPageTranslations(requestParameters: GetSfvbPageTranslationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbContentTranslationsResponse>;
 
     /**
      * Every printed card mailed for the postcard, newest first, with its status, cost, dates and the order it converted to.  Recipients are masked (the name an initial, the street lines hidden, city, state and postal code kept) and the vendor\'s status text is left out, unless show_customer_data is true, which needs the sfvb_publish scope and is logged.  The return address is the merchant\'s own.  Read only. 
@@ -6542,6 +6671,25 @@ export interface SfvbApiInterface {
     publishSfvbLibraryEntry(requestParameters: PublishSfvbLibraryEntryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbLibraryEntry>;
 
     /**
+     * Stores the text as a hand translation in the given language, the same way the admin\'s translation dialog saves.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  Needs sfvb_publish. 
+     * @summary Set or remove one hand translation of a blog post\'s title, body or excerpt
+     * @param {number} storefrontOid 
+     * @param {number} blogPostOid 
+     * @param {string} ifMatch hash_sha256 from the last read of the translations.  Required; 428 when absent, 412 when stale.
+     * @param {SfvbContentTranslationWriteRequest} blogPostTranslationWriteRequest The translation
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SfvbApiInterface
+     */
+    putSfvbBlogPostTranslationRaw(requestParameters: PutSfvbBlogPostTranslationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbContentTranslationsResponse>>;
+
+    /**
+     * Stores the text as a hand translation in the given language, the same way the admin\'s translation dialog saves.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  Needs sfvb_publish. 
+     * Set or remove one hand translation of a blog post\'s title, body or excerpt
+     */
+    putSfvbBlogPostTranslation(requestParameters: PutSfvbBlogPostTranslationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbContentTranslationsResponse>;
+
+    /**
      * Validation is mandatory and runs here regardless of whether the caller validated first.  The previous value is snapshotted before the write, so the change can be reverted.  Side effects the visual builder performs on save, such as upsell screenshot regeneration and email content review flagging, are applied too.  owner_type also says how owner_object_id is read; send itemid to address an item container by merchant item id rather than by oid.  Either way the history records the one canonical address, so a container written under one spelling is listed and reverted under the other. 
      * @summary Write a container stored outside the file system
      * @param {number} storefrontOid 
@@ -6945,6 +7093,24 @@ export interface SfvbApiInterface {
      * Change a page\'s settings
      */
     putSfvbPageSettings(requestParameters: PutSfvbPageSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbPageResponse>;
+
+    /**
+     * Stores the text as a hand translation in the given language, the same way the admin\'s translation dialog saves.  The page is named by path in the body.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  Needs sfvb_publish. 
+     * @summary Set or remove one hand translation of a page\'s title, description or text attribute
+     * @param {number} storefrontOid 
+     * @param {string} ifMatch hash_sha256 from the last read of the translations.  Required; 428 when absent, 412 when stale.
+     * @param {SfvbContentTranslationWriteRequest} pageTranslationWriteRequest The translation
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SfvbApiInterface
+     */
+    putSfvbPageTranslationRaw(requestParameters: PutSfvbPageTranslationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbContentTranslationsResponse>>;
+
+    /**
+     * Stores the text as a hand translation in the given language, the same way the admin\'s translation dialog saves.  The page is named by path in the body.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  Needs sfvb_publish. 
+     * Set or remove one hand translation of a page\'s title, description or text attribute
+     */
+    putSfvbPageTranslation(requestParameters: PutSfvbPageTranslationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbContentTranslationsResponse>;
 
     /**
      * Stores compiled containers against a session created by createSfvbPreviewSession.  Replaces whatever the session held.  The session must exist - this does not create one, so a deleted, expired or never issued id is a 404 rather than a new session.  Nothing durable is written.  Requires a token that resolves to a user, so use the device authorization flow. 
@@ -7614,6 +7780,24 @@ export interface SfvbApiInterface {
     updateSfvbBlogPost(requestParameters: UpdateSfvbBlogPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbBlogPostDetail>;
 
     /**
+     * Stores exactly the change rows of a dry run, given its plan_hash, each with its current_sha256, the same way the admin\'s translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred.  Needs sfvb_publish and the approval of the person who signed in the CLI, an approved content.translation_batch request for exactly these rows in the Approval-Id header. 
+     * @summary Store hand translations across many blog posts in one call
+     * @param {number} storefrontOid 
+     * @param {SfvbContentTranslationBatchRequest} contentTranslationBatchRequest The dry run\&#39;s change rows and plan_hash
+     * @param {string} [approvalId] The approval_id of an approved content.translation_batch request for exactly these rows.  Required.  See POST /sfvb/approvals.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SfvbApiInterface
+     */
+    updateSfvbBlogPostTranslationBatchRaw(requestParameters: UpdateSfvbBlogPostTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbContentTranslationBatchResponse>>;
+
+    /**
+     * Stores exactly the change rows of a dry run, given its plan_hash, each with its current_sha256, the same way the admin\'s translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred.  Needs sfvb_publish and the approval of the person who signed in the CLI, an approved content.translation_batch request for exactly these rows in the Approval-Id header. 
+     * Store hand translations across many blog posts in one call
+     */
+    updateSfvbBlogPostTranslationBatch(requestParameters: UpdateSfvbBlogPostTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbContentTranslationBatchResponse>;
+
+    /**
      * A field left out keeps its value; memberships replaces the whole set.  The status is never changed here.  Send the hash_sha256 you read as If-Match.  A scheduled, sending or sent campaign needs sfvb_publish, and a change to a scheduled one applies to the send that is coming.  notes lists any emails a sending domain change put back to needing review. 
      * @summary Change a campaign
      * @param {number} storefrontOid 
@@ -7909,6 +8093,24 @@ export interface SfvbApiInterface {
      * Update a library entry\'s draft
      */
     updateSfvbLibraryEntry(requestParameters: UpdateSfvbLibraryEntryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbLibraryEntry>;
+
+    /**
+     * Stores exactly the change rows of a dry run, given its plan_hash, each with its current_sha256, the same way the admin\'s translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred.  Needs sfvb_publish and the approval of the person who signed in the CLI, an approved content.translation_batch request for exactly these rows in the Approval-Id header. 
+     * @summary Store hand translations across many pages in one call
+     * @param {number} storefrontOid 
+     * @param {SfvbContentTranslationBatchRequest} contentTranslationBatchRequest The dry run\&#39;s change rows and plan_hash
+     * @param {string} [approvalId] The approval_id of an approved content.translation_batch request for exactly these rows.  Required.  See POST /sfvb/approvals.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SfvbApiInterface
+     */
+    updateSfvbPageTranslationBatchRaw(requestParameters: UpdateSfvbPageTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbContentTranslationBatchResponse>>;
+
+    /**
+     * Stores exactly the change rows of a dry run, given its plan_hash, each with its current_sha256, the same way the admin\'s translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred.  Needs sfvb_publish and the approval of the person who signed in the CLI, an approved content.translation_batch request for exactly these rows in the Approval-Id header. 
+     * Store hand translations across many pages in one call
+     */
+    updateSfvbPageTranslationBatch(requestParameters: UpdateSfvbPageTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbContentTranslationBatchResponse>;
 
     /**
      * Changes the source, target or note, and can turn an admin rule into a 301.  Fields left out keep their value.  A changed source or target is checked like a new rule.  Send the hash_sha256 you read as If-Match.  Always needs sfvb_publish. 
@@ -10560,6 +10762,54 @@ export class SfvbApi extends runtime.BaseAPI implements SfvbApiInterface {
     }
 
     /**
+     * Checks up to 100 rows on up to 25 blog posts and answers each as change, skipped_hand (a hand translation is already there), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing. 
+     * Check hand translations across many blog posts without storing them
+     */
+    async dryRunSfvbBlogPostTranslationBatchRaw(requestParameters: DryRunSfvbBlogPostTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbContentTranslationBatchResponse>> {
+        if (requestParameters.storefrontOid === null || requestParameters.storefrontOid === undefined) {
+            throw new runtime.RequiredError('storefrontOid','Required parameter requestParameters.storefrontOid was null or undefined when calling dryRunSfvbBlogPostTranslationBatch.');
+        }
+
+        if (requestParameters.contentTranslationBatchRequest === null || requestParameters.contentTranslationBatchRequest === undefined) {
+            throw new runtime.RequiredError('contentTranslationBatchRequest','Required parameter requestParameters.contentTranslationBatchRequest was null or undefined when calling dryRunSfvbBlogPostTranslationBatch.');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json; charset=UTF-8';
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("ultraCartOauth", []);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-ultracart-simple-key"] = this.configuration.apiKey("x-ultracart-simple-key"); // ultraCartSimpleApiKey authentication
+        }
+
+        const response = await this.request({
+            path: `/sfvb/storefronts/{storefront_oid}/blog_posts/translations/batch/dry_run`.replace(`{${"storefront_oid"}}`, encodeURIComponent(String(requestParameters.storefrontOid))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SfvbContentTranslationBatchRequestToJSON(requestParameters.contentTranslationBatchRequest),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SfvbContentTranslationBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Checks up to 100 rows on up to 25 blog posts and answers each as change, skipped_hand (a hand translation is already there), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing. 
+     * Check hand translations across many blog posts without storing them
+     */
+    async dryRunSfvbBlogPostTranslationBatch(requestParameters: DryRunSfvbBlogPostTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbContentTranslationBatchResponse> {
+        const response = await this.dryRunSfvbBlogPostTranslationBatchRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Checks up to 2,000 rows on up to 200 items, each with the single attribute update\'s checks, and answers every row as change, unchanged, stale (expected_value differs from the current value), not_found or invalid, with the current value and its current_sha256, plus a plan_hash over the change rows.  Writes nothing.  SEO attributes are refused; a batch never touches them or any attribute it does not name. 
      * Check attribute changes across many items without writing them
      */
@@ -10700,6 +10950,54 @@ export class SfvbApi extends runtime.BaseAPI implements SfvbApiInterface {
      */
     async dryRunSfvbItemTranslationBatch(requestParameters: DryRunSfvbItemTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbItemTranslationBatchResponse> {
         const response = await this.dryRunSfvbItemTranslationBatchRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Checks up to 100 rows on up to 25 pages and answers each as change, skipped_hand (a hand translation is already there), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing. 
+     * Check hand translations across many pages without storing them
+     */
+    async dryRunSfvbPageTranslationBatchRaw(requestParameters: DryRunSfvbPageTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbContentTranslationBatchResponse>> {
+        if (requestParameters.storefrontOid === null || requestParameters.storefrontOid === undefined) {
+            throw new runtime.RequiredError('storefrontOid','Required parameter requestParameters.storefrontOid was null or undefined when calling dryRunSfvbPageTranslationBatch.');
+        }
+
+        if (requestParameters.contentTranslationBatchRequest === null || requestParameters.contentTranslationBatchRequest === undefined) {
+            throw new runtime.RequiredError('contentTranslationBatchRequest','Required parameter requestParameters.contentTranslationBatchRequest was null or undefined when calling dryRunSfvbPageTranslationBatch.');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json; charset=UTF-8';
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("ultraCartOauth", []);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-ultracart-simple-key"] = this.configuration.apiKey("x-ultracart-simple-key"); // ultraCartSimpleApiKey authentication
+        }
+
+        const response = await this.request({
+            path: `/sfvb/storefronts/{storefront_oid}/pages/translations/batch/dry_run`.replace(`{${"storefront_oid"}}`, encodeURIComponent(String(requestParameters.storefrontOid))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SfvbContentTranslationBatchRequestToJSON(requestParameters.contentTranslationBatchRequest),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SfvbContentTranslationBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Checks up to 100 rows on up to 25 pages and answers each as change, skipped_hand (a hand translation is already there), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing. 
+     * Check hand translations across many pages without storing them
+     */
+    async dryRunSfvbPageTranslationBatch(requestParameters: DryRunSfvbPageTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbContentTranslationBatchResponse> {
+        const response = await this.dryRunSfvbPageTranslationBatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -11676,6 +11974,55 @@ export class SfvbApi extends runtime.BaseAPI implements SfvbApiInterface {
      */
     async getSfvbBlogPost(requestParameters: GetSfvbBlogPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbBlogPostDetail> {
         const response = await this.getSfvbBlogPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * For the title, body and excerpt, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the admin\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change. 
+     * Read a blog post\'s title, body and excerpt translations
+     */
+    async getSfvbBlogPostTranslationsRaw(requestParameters: GetSfvbBlogPostTranslationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbContentTranslationsResponse>> {
+        if (requestParameters.storefrontOid === null || requestParameters.storefrontOid === undefined) {
+            throw new runtime.RequiredError('storefrontOid','Required parameter requestParameters.storefrontOid was null or undefined when calling getSfvbBlogPostTranslations.');
+        }
+
+        if (requestParameters.blogPostOid === null || requestParameters.blogPostOid === undefined) {
+            throw new runtime.RequiredError('blogPostOid','Required parameter requestParameters.blogPostOid was null or undefined when calling getSfvbBlogPostTranslations.');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters.language !== undefined) {
+            queryParameters['language'] = requestParameters.language;
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("ultraCartOauth", []);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-ultracart-simple-key"] = this.configuration.apiKey("x-ultracart-simple-key"); // ultraCartSimpleApiKey authentication
+        }
+
+        const response = await this.request({
+            path: `/sfvb/storefronts/{storefront_oid}/blog_posts/{blog_post_oid}/translations`.replace(`{${"storefront_oid"}}`, encodeURIComponent(String(requestParameters.storefrontOid))).replace(`{${"blog_post_oid"}}`, encodeURIComponent(String(requestParameters.blogPostOid))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SfvbContentTranslationsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * For the title, body and excerpt, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the admin\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change. 
+     * Read a blog post\'s title, body and excerpt translations
+     */
+    async getSfvbBlogPostTranslations(requestParameters: GetSfvbBlogPostTranslationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbContentTranslationsResponse> {
+        const response = await this.getSfvbBlogPostTranslationsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -14721,6 +15068,55 @@ export class SfvbApi extends runtime.BaseAPI implements SfvbApiInterface {
      */
     async getSfvbPageSelectors(requestParameters: GetSfvbPageSelectorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbPageSelectors> {
         const response = await this.getSfvbPageSelectorsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * For the title, the description and each text or HTML page attribute with a value (field is the word attribute, a colon and the attribute\'s name), the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the admin\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  A page attribute\'s translation shows only where the template renders it with getAttributeI18N. 
+     * Read a page\'s title, description and text attribute translations
+     */
+    async getSfvbPageTranslationsRaw(requestParameters: GetSfvbPageTranslationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbContentTranslationsResponse>> {
+        if (requestParameters.storefrontOid === null || requestParameters.storefrontOid === undefined) {
+            throw new runtime.RequiredError('storefrontOid','Required parameter requestParameters.storefrontOid was null or undefined when calling getSfvbPageTranslations.');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters.path !== undefined) {
+            queryParameters['path'] = requestParameters.path;
+        }
+
+        if (requestParameters.language !== undefined) {
+            queryParameters['language'] = requestParameters.language;
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("ultraCartOauth", []);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-ultracart-simple-key"] = this.configuration.apiKey("x-ultracart-simple-key"); // ultraCartSimpleApiKey authentication
+        }
+
+        const response = await this.request({
+            path: `/sfvb/storefronts/{storefront_oid}/pages/translations`.replace(`{${"storefront_oid"}}`, encodeURIComponent(String(requestParameters.storefrontOid))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SfvbContentTranslationsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * For the title, the description and each text or HTML page attribute with a value (field is the word attribute, a colon and the attribute\'s name), the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the admin\'s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  A page attribute\'s translation shows only where the template renders it with getAttributeI18N. 
+     * Read a page\'s title, description and text attribute translations
+     */
+    async getSfvbPageTranslations(requestParameters: GetSfvbPageTranslationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbContentTranslationsResponse> {
+        const response = await this.getSfvbPageTranslationsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -19029,6 +19425,66 @@ export class SfvbApi extends runtime.BaseAPI implements SfvbApiInterface {
     }
 
     /**
+     * Stores the text as a hand translation in the given language, the same way the admin\'s translation dialog saves.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  Needs sfvb_publish. 
+     * Set or remove one hand translation of a blog post\'s title, body or excerpt
+     */
+    async putSfvbBlogPostTranslationRaw(requestParameters: PutSfvbBlogPostTranslationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbContentTranslationsResponse>> {
+        if (requestParameters.storefrontOid === null || requestParameters.storefrontOid === undefined) {
+            throw new runtime.RequiredError('storefrontOid','Required parameter requestParameters.storefrontOid was null or undefined when calling putSfvbBlogPostTranslation.');
+        }
+
+        if (requestParameters.blogPostOid === null || requestParameters.blogPostOid === undefined) {
+            throw new runtime.RequiredError('blogPostOid','Required parameter requestParameters.blogPostOid was null or undefined when calling putSfvbBlogPostTranslation.');
+        }
+
+        if (requestParameters.ifMatch === null || requestParameters.ifMatch === undefined) {
+            throw new runtime.RequiredError('ifMatch','Required parameter requestParameters.ifMatch was null or undefined when calling putSfvbBlogPostTranslation.');
+        }
+
+        if (requestParameters.blogPostTranslationWriteRequest === null || requestParameters.blogPostTranslationWriteRequest === undefined) {
+            throw new runtime.RequiredError('blogPostTranslationWriteRequest','Required parameter requestParameters.blogPostTranslationWriteRequest was null or undefined when calling putSfvbBlogPostTranslation.');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json; charset=UTF-8';
+
+        if (requestParameters.ifMatch !== undefined && requestParameters.ifMatch !== null) {
+            headerParameters['If-Match'] = String(requestParameters.ifMatch);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("ultraCartOauth", []);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-ultracart-simple-key"] = this.configuration.apiKey("x-ultracart-simple-key"); // ultraCartSimpleApiKey authentication
+        }
+
+        const response = await this.request({
+            path: `/sfvb/storefronts/{storefront_oid}/blog_posts/{blog_post_oid}/translations`.replace(`{${"storefront_oid"}}`, encodeURIComponent(String(requestParameters.storefrontOid))).replace(`{${"blog_post_oid"}}`, encodeURIComponent(String(requestParameters.blogPostOid))),
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SfvbContentTranslationWriteRequestToJSON(requestParameters.blogPostTranslationWriteRequest),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SfvbContentTranslationsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Stores the text as a hand translation in the given language, the same way the admin\'s translation dialog saves.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  Needs sfvb_publish. 
+     * Set or remove one hand translation of a blog post\'s title, body or excerpt
+     */
+    async putSfvbBlogPostTranslation(requestParameters: PutSfvbBlogPostTranslationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbContentTranslationsResponse> {
+        const response = await this.putSfvbBlogPostTranslationRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Validation is mandatory and runs here regardless of whether the caller validated first.  The previous value is snapshotted before the write, so the change can be reverted.  Side effects the visual builder performs on save, such as upsell screenshot regeneration and email content review flagging, are applied too.  owner_type also says how owner_object_id is read; send itemid to address an item container by merchant item id rather than by oid.  Either way the history records the one canonical address, so a container written under one spelling is listed and reverted under the other. 
      * Write a container stored outside the file system
      */
@@ -20273,6 +20729,62 @@ export class SfvbApi extends runtime.BaseAPI implements SfvbApiInterface {
      */
     async putSfvbPageSettings(requestParameters: PutSfvbPageSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbPageResponse> {
         const response = await this.putSfvbPageSettingsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Stores the text as a hand translation in the given language, the same way the admin\'s translation dialog saves.  The page is named by path in the body.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  Needs sfvb_publish. 
+     * Set or remove one hand translation of a page\'s title, description or text attribute
+     */
+    async putSfvbPageTranslationRaw(requestParameters: PutSfvbPageTranslationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbContentTranslationsResponse>> {
+        if (requestParameters.storefrontOid === null || requestParameters.storefrontOid === undefined) {
+            throw new runtime.RequiredError('storefrontOid','Required parameter requestParameters.storefrontOid was null or undefined when calling putSfvbPageTranslation.');
+        }
+
+        if (requestParameters.ifMatch === null || requestParameters.ifMatch === undefined) {
+            throw new runtime.RequiredError('ifMatch','Required parameter requestParameters.ifMatch was null or undefined when calling putSfvbPageTranslation.');
+        }
+
+        if (requestParameters.pageTranslationWriteRequest === null || requestParameters.pageTranslationWriteRequest === undefined) {
+            throw new runtime.RequiredError('pageTranslationWriteRequest','Required parameter requestParameters.pageTranslationWriteRequest was null or undefined when calling putSfvbPageTranslation.');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json; charset=UTF-8';
+
+        if (requestParameters.ifMatch !== undefined && requestParameters.ifMatch !== null) {
+            headerParameters['If-Match'] = String(requestParameters.ifMatch);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("ultraCartOauth", []);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-ultracart-simple-key"] = this.configuration.apiKey("x-ultracart-simple-key"); // ultraCartSimpleApiKey authentication
+        }
+
+        const response = await this.request({
+            path: `/sfvb/storefronts/{storefront_oid}/pages/translations`.replace(`{${"storefront_oid"}}`, encodeURIComponent(String(requestParameters.storefrontOid))),
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SfvbContentTranslationWriteRequestToJSON(requestParameters.pageTranslationWriteRequest),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SfvbContentTranslationsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Stores the text as a hand translation in the given language, the same way the admin\'s translation dialog saves.  The page is named by path in the body.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  Needs sfvb_publish. 
+     * Set or remove one hand translation of a page\'s title, description or text attribute
+     */
+    async putSfvbPageTranslation(requestParameters: PutSfvbPageTranslationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbContentTranslationsResponse> {
+        const response = await this.putSfvbPageTranslationRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -22203,6 +22715,58 @@ export class SfvbApi extends runtime.BaseAPI implements SfvbApiInterface {
     }
 
     /**
+     * Stores exactly the change rows of a dry run, given its plan_hash, each with its current_sha256, the same way the admin\'s translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred.  Needs sfvb_publish and the approval of the person who signed in the CLI, an approved content.translation_batch request for exactly these rows in the Approval-Id header. 
+     * Store hand translations across many blog posts in one call
+     */
+    async updateSfvbBlogPostTranslationBatchRaw(requestParameters: UpdateSfvbBlogPostTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbContentTranslationBatchResponse>> {
+        if (requestParameters.storefrontOid === null || requestParameters.storefrontOid === undefined) {
+            throw new runtime.RequiredError('storefrontOid','Required parameter requestParameters.storefrontOid was null or undefined when calling updateSfvbBlogPostTranslationBatch.');
+        }
+
+        if (requestParameters.contentTranslationBatchRequest === null || requestParameters.contentTranslationBatchRequest === undefined) {
+            throw new runtime.RequiredError('contentTranslationBatchRequest','Required parameter requestParameters.contentTranslationBatchRequest was null or undefined when calling updateSfvbBlogPostTranslationBatch.');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json; charset=UTF-8';
+
+        if (requestParameters.approvalId !== undefined && requestParameters.approvalId !== null) {
+            headerParameters['Approval-Id'] = String(requestParameters.approvalId);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("ultraCartOauth", []);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-ultracart-simple-key"] = this.configuration.apiKey("x-ultracart-simple-key"); // ultraCartSimpleApiKey authentication
+        }
+
+        const response = await this.request({
+            path: `/sfvb/storefronts/{storefront_oid}/blog_posts/translations/batch`.replace(`{${"storefront_oid"}}`, encodeURIComponent(String(requestParameters.storefrontOid))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SfvbContentTranslationBatchRequestToJSON(requestParameters.contentTranslationBatchRequest),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SfvbContentTranslationBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Stores exactly the change rows of a dry run, given its plan_hash, each with its current_sha256, the same way the admin\'s translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred.  Needs sfvb_publish and the approval of the person who signed in the CLI, an approved content.translation_batch request for exactly these rows in the Approval-Id header. 
+     * Store hand translations across many blog posts in one call
+     */
+    async updateSfvbBlogPostTranslationBatch(requestParameters: UpdateSfvbBlogPostTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbContentTranslationBatchResponse> {
+        const response = await this.updateSfvbBlogPostTranslationBatchRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * A field left out keeps its value; memberships replaces the whole set.  The status is never changed here.  Send the hash_sha256 you read as If-Match.  A scheduled, sending or sent campaign needs sfvb_publish, and a change to a scheduled one applies to the send that is coming.  notes lists any emails a sending domain change put back to needing review. 
      * Change a campaign
      */
@@ -23111,6 +23675,58 @@ export class SfvbApi extends runtime.BaseAPI implements SfvbApiInterface {
      */
     async updateSfvbLibraryEntry(requestParameters: UpdateSfvbLibraryEntryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbLibraryEntry> {
         const response = await this.updateSfvbLibraryEntryRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Stores exactly the change rows of a dry run, given its plan_hash, each with its current_sha256, the same way the admin\'s translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred.  Needs sfvb_publish and the approval of the person who signed in the CLI, an approved content.translation_batch request for exactly these rows in the Approval-Id header. 
+     * Store hand translations across many pages in one call
+     */
+    async updateSfvbPageTranslationBatchRaw(requestParameters: UpdateSfvbPageTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SfvbContentTranslationBatchResponse>> {
+        if (requestParameters.storefrontOid === null || requestParameters.storefrontOid === undefined) {
+            throw new runtime.RequiredError('storefrontOid','Required parameter requestParameters.storefrontOid was null or undefined when calling updateSfvbPageTranslationBatch.');
+        }
+
+        if (requestParameters.contentTranslationBatchRequest === null || requestParameters.contentTranslationBatchRequest === undefined) {
+            throw new runtime.RequiredError('contentTranslationBatchRequest','Required parameter requestParameters.contentTranslationBatchRequest was null or undefined when calling updateSfvbPageTranslationBatch.');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json; charset=UTF-8';
+
+        if (requestParameters.approvalId !== undefined && requestParameters.approvalId !== null) {
+            headerParameters['Approval-Id'] = String(requestParameters.approvalId);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("ultraCartOauth", []);
+        }
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["x-ultracart-simple-key"] = this.configuration.apiKey("x-ultracart-simple-key"); // ultraCartSimpleApiKey authentication
+        }
+
+        const response = await this.request({
+            path: `/sfvb/storefronts/{storefront_oid}/pages/translations/batch`.replace(`{${"storefront_oid"}}`, encodeURIComponent(String(requestParameters.storefrontOid))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SfvbContentTranslationBatchRequestToJSON(requestParameters.contentTranslationBatchRequest),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SfvbContentTranslationBatchResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Stores exactly the change rows of a dry run, given its plan_hash, each with its current_sha256, the same way the admin\'s translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred.  Needs sfvb_publish and the approval of the person who signed in the CLI, an approved content.translation_batch request for exactly these rows in the Approval-Id header. 
+     * Store hand translations across many pages in one call
+     */
+    async updateSfvbPageTranslationBatch(requestParameters: UpdateSfvbPageTranslationBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SfvbContentTranslationBatchResponse> {
+        const response = await this.updateSfvbPageTranslationBatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

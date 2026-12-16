@@ -1099,6 +1099,14 @@ src/models/SfvbContainerRevertRequest.ts
 src/models/SfvbContainerVersion.ts
 src/models/SfvbContainerVersionsResponse.ts
 src/models/SfvbContainerWriteRequest.ts
+src/models/SfvbContentTranslation.ts
+src/models/SfvbContentTranslationBatchRequest.ts
+src/models/SfvbContentTranslationBatchResponse.ts
+src/models/SfvbContentTranslationBatchRow.ts
+src/models/SfvbContentTranslationBatchRowResult.ts
+src/models/SfvbContentTranslationField.ts
+src/models/SfvbContentTranslationWriteRequest.ts
+src/models/SfvbContentTranslationsResponse.ts
 src/models/SfvbDocsGap.ts
 src/models/SfvbDocsGapReport.ts
 src/models/SfvbDocsGapReportGap.ts

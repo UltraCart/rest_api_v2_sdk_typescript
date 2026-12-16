@@ -50,6 +50,12 @@ import {
     SfvbCommsTestPostcardRequestToJSON,
 } from './SfvbCommsTestPostcardRequest';
 import {
+    SfvbContentTranslationBatchRow,
+    SfvbContentTranslationBatchRowFromJSON,
+    SfvbContentTranslationBatchRowFromJSONTyped,
+    SfvbContentTranslationBatchRowToJSON,
+} from './SfvbContentTranslationBatchRow';
+import {
     SfvbExperimentStartRequest,
     SfvbExperimentStartRequestFromJSON,
     SfvbExperimentStartRequestFromJSONTyped,
@@ -170,6 +176,12 @@ export interface SfvbApprovalCreateRequest {
      * @memberof SfvbApprovalCreateRequest
      */
     content?: string;
+    /**
+     * For content.translation_batch, exactly the rows the batch will send - the dry run's change rows, each with blog_post_oid or path, field, language, text and current_sha256.  UltraCart keeps only their hash.
+     * @type {Array<SfvbContentTranslationBatchRow>}
+     * @memberof SfvbApprovalCreateRequest
+     */
+    content_translation_rows?: Array<SfvbContentTranslationBatchRow>;
     /**
      * Optional.  The email of a colleague on this account who should decide the request instead of the person who signed in.  They must hold an admin permission that covers the action; they get an email with a link and decide with their own authenticator code.  Any colleague who can't be used is refused with sfvb.delegate_not_allowed, for every reason alike.  The approval stays yours to poll and use.
      * @type {string}
@@ -356,6 +368,7 @@ export function SfvbApprovalCreateRequestFromJSONTyped(json: any, ignoreDiscrimi
         'comms_list_import': !exists(json, 'comms_list_import') ? undefined : SfvbCommsProviderImportRequestFromJSON(json['comms_list_import']),
         'comms_settings': !exists(json, 'comms_settings') ? undefined : SfvbCommsSettingsUpdateRequestFromJSON(json['comms_settings']),
         'content': !exists(json, 'content') ? undefined : json['content'],
+        'content_translation_rows': !exists(json, 'content_translation_rows') ? undefined : ((json['content_translation_rows'] as Array<any>).map(SfvbContentTranslationBatchRowFromJSON)),
         'delegate_email': !exists(json, 'delegate_email') ? undefined : json['delegate_email'],
         'experiment_start': !exists(json, 'experiment_start') ? undefined : SfvbExperimentStartRequestFromJSON(json['experiment_start']),
         'flow_backfill': !exists(json, 'flow_backfill') ? undefined : SfvbFlowBackfillRequestFromJSON(json['flow_backfill']),
@@ -392,6 +405,7 @@ export function SfvbApprovalCreateRequestToJSON(value?: SfvbApprovalCreateReques
         'comms_list_import': SfvbCommsProviderImportRequestToJSON(value.comms_list_import),
         'comms_settings': SfvbCommsSettingsUpdateRequestToJSON(value.comms_settings),
         'content': value.content,
+        'content_translation_rows': value.content_translation_rows === undefined ? undefined : ((value.content_translation_rows as Array<any>).map(SfvbContentTranslationBatchRowToJSON)),
         'delegate_email': value.delegate_email,
         'experiment_start': SfvbExperimentStartRequestToJSON(value.experiment_start),
         'flow_backfill': SfvbFlowBackfillRequestToJSON(value.flow_backfill),
