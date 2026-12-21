@@ -51,6 +51,18 @@ export interface SfvbLibraryEntryRequest {
      */
     description?: string;
     /**
+     * Your own key for this entry in another system, such as a Figma component id.  At most 200 characters and unique among the entries you own.  Only your own account sees it.  On an update, leave this out to keep the stored key and send an empty string to clear it.
+     * @type {string}
+     * @memberof SfvbLibraryEntryRequest
+     */
+    external_key?: string;
+    /**
+     * Your own labels, such as a project or funnel name.  At most 10, each at most 50 characters.  Only your own account sees them, and publishing never includes them.  On an update, leave this out to keep the stored labels and send an empty list to clear them.
+     * @type {Array<string>}
+     * @memberof SfvbLibraryEntryRequest
+     */
+    labels?: Array<string>;
+    /**
      * Entry name, at most 100 characters.
      * @type {string}
      * @memberof SfvbLibraryEntryRequest
@@ -105,6 +117,8 @@ export function SfvbLibraryEntryRequestFromJSONTyped(json: any, ignoreDiscrimina
         
         'cjson': !exists(json, 'cjson') ? undefined : json['cjson'],
         'description': !exists(json, 'description') ? undefined : json['description'],
+        'external_key': !exists(json, 'external_key') ? undefined : json['external_key'],
+        'labels': !exists(json, 'labels') ? undefined : json['labels'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'parameters': !exists(json, 'parameters') ? undefined : ((json['parameters'] as Array<any>).map(SfvbLibraryParameterFromJSON)),
         'screenshot': !exists(json, 'screenshot') ? undefined : SfvbLibraryScreenshotRequestFromJSON(json['screenshot']),
@@ -124,6 +138,8 @@ export function SfvbLibraryEntryRequestToJSON(value?: SfvbLibraryEntryRequest | 
         
         'cjson': value.cjson,
         'description': value.description,
+        'external_key': value.external_key,
+        'labels': value.labels,
         'name': value.name,
         'parameters': value.parameters === undefined ? undefined : ((value.parameters as Array<any>).map(SfvbLibraryParameterToJSON)),
         'screenshot': SfvbLibraryScreenshotRequestToJSON(value.screenshot),

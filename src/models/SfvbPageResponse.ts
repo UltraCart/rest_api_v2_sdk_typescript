@@ -69,6 +69,12 @@ export interface SfvbPageResponse {
      */
     description?: string;
     /**
+     * True when this was a dry run of a page create.  Nothing was created and catalog_group_oid is 0.
+     * @type {boolean}
+     * @memberof SfvbPageResponse
+     */
+    dry_run?: boolean;
+    /**
      * True when the page is left out of the sitemap and marked noindex.
      * @type {boolean}
      * @memberof SfvbPageResponse
@@ -191,6 +197,7 @@ export function SfvbPageResponseFromJSONTyped(json: any, ignoreDiscriminator: bo
         'blog_post_template': !exists(json, 'blog_post_template') ? undefined : json['blog_post_template'],
         'catalog_group_oid': !exists(json, 'catalog_group_oid') ? undefined : json['catalog_group_oid'],
         'description': !exists(json, 'description') ? undefined : json['description'],
+        'dry_run': !exists(json, 'dry_run') ? undefined : json['dry_run'],
         'exclude_from_sitemap': !exists(json, 'exclude_from_sitemap') ? undefined : json['exclude_from_sitemap'],
         'group_template': !exists(json, 'group_template') ? undefined : json['group_template'],
         'item_template': !exists(json, 'item_template') ? undefined : json['item_template'],
@@ -223,6 +230,7 @@ export function SfvbPageResponseToJSON(value?: SfvbPageResponse | null): any {
         'blog_post_template': value.blog_post_template,
         'catalog_group_oid': value.catalog_group_oid,
         'description': value.description,
+        'dry_run': value.dry_run,
         'exclude_from_sitemap': value.exclude_from_sitemap,
         'group_template': value.group_template,
         'item_template': value.item_template,

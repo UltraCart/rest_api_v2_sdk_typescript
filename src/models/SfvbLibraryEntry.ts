@@ -69,11 +69,29 @@ export interface SfvbLibraryEntry {
      */
     description?: string;
     /**
+     * True when this was a dry run.  Nothing was saved and library_oid is 0.
+     * @type {boolean}
+     * @memberof SfvbLibraryEntry
+     */
+    dry_run?: boolean;
+    /**
+     * The owner's key for this entry in another system.  Present only for users on the owner's merchant account.
+     * @type {string}
+     * @memberof SfvbLibraryEntry
+     */
+    external_key?: string;
+    /**
      * Hash of the draft's writable fields.  Send it back as If-Match to update, delete or publish.  Present only for the owner.
      * @type {string}
      * @memberof SfvbLibraryEntry
      */
     hash_sha256?: string;
+    /**
+     * The owner's own labels.  Present only for users on the owner's merchant account.
+     * @type {Array<string>}
+     * @memberof SfvbLibraryEntry
+     */
+    labels?: Array<string>;
     /**
      * When the draft was last saved, ISO 8601.
      * @type {string}
@@ -232,7 +250,10 @@ export function SfvbLibraryEntryFromJSONTyped(json: any, ignoreDiscriminator: bo
         'cjson': !exists(json, 'cjson') ? undefined : json['cjson'],
         'content_manifest': !exists(json, 'content_manifest') ? undefined : SfvbLibraryContentManifestFromJSON(json['content_manifest']),
         'description': !exists(json, 'description') ? undefined : json['description'],
+        'dry_run': !exists(json, 'dry_run') ? undefined : json['dry_run'],
+        'external_key': !exists(json, 'external_key') ? undefined : json['external_key'],
         'hash_sha256': !exists(json, 'hash_sha256') ? undefined : json['hash_sha256'],
+        'labels': !exists(json, 'labels') ? undefined : json['labels'],
         'last_modified_dts': !exists(json, 'last_modified_dts') ? undefined : json['last_modified_dts'],
         'library_oid': !exists(json, 'library_oid') ? undefined : json['library_oid'],
         'name': !exists(json, 'name') ? undefined : json['name'],
@@ -269,7 +290,10 @@ export function SfvbLibraryEntryToJSON(value?: SfvbLibraryEntry | null): any {
         'cjson': value.cjson,
         'content_manifest': SfvbLibraryContentManifestToJSON(value.content_manifest),
         'description': value.description,
+        'dry_run': value.dry_run,
+        'external_key': value.external_key,
         'hash_sha256': value.hash_sha256,
+        'labels': value.labels,
         'last_modified_dts': value.last_modified_dts,
         'library_oid': value.library_oid,
         'name': value.name,
