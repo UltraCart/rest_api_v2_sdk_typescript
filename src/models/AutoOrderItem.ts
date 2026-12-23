@@ -165,7 +165,7 @@ export interface AutoOrderItem {
      */
     next_shipment_dts?: string;
     /**
-     * Date/time after which no additional rebills of this item should occur
+     * Date/time after which no additional rebills of this item should occur.  A future value means the item is scheduled to end; a value now or in the past means it has ended (calculated_next_shipment_dts is then null).  On update this field is always written from the request, so send the current value back to keep it, or null to withdraw a scheduled cancellation (fires auto_order_item_reactivate).
      * @type {string}
      * @memberof AutoOrderItem
      */
@@ -231,7 +231,7 @@ export interface AutoOrderItem {
      */
     rebill_value?: number;
     /**
-     * The number of rebills remaining before this item is complete
+     * Legacy field.  Rebills no longer stop when this reaches zero.  To end an item after a number of rebills, set no_order_after_dts to a time after the last rebill you want (see future_schedules).
      * @type {number}
      * @memberof AutoOrderItem
      */

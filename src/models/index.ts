@@ -1336,6 +1336,7 @@ export * from './SfvbSitemapFile';
 export * from './SfvbSitemapsResponse';
 export * from './SfvbSmartAttribution';
 export * from './SfvbSmartAttributionPlatform';
+export * from './SfvbSmartAttributionRecognizedSource';
 export * from './SfvbSmartAttributionRequest';
 export * from './SfvbStepCounts';
 export * from './SfvbStepDispatchLog';

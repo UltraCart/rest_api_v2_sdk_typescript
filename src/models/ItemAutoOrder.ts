@@ -81,7 +81,7 @@ export interface ItemAutoOrder {
      */
     auto_order_cancel_minimum_rebill_value?: number;
     /**
-     * List of downgrade items presented to customer service representatives
+     * List of downgrade items presented to customer service representatives, and to customers in My Account when the merchant allows customers to change subscription items
      * @type {Array<string>}
      * @memberof ItemAutoOrder
      */
@@ -123,7 +123,7 @@ export interface ItemAutoOrder {
      */
     auto_order_schedules?: Array<string>;
     /**
-     * List of upgrade items presented to customer service representatives
+     * List of upgrade items presented to customer service representatives, and to customers in My Account when the merchant allows customers to change subscription items
      * @type {Array<string>}
      * @memberof ItemAutoOrder
      */

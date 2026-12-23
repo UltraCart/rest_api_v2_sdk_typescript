@@ -44,7 +44,7 @@ export interface SfvbSmartAttributionPlatform {
      */
     integration_id?: number;
     /**
-     * The platform, as Smart Attribution names it, up to 50 characters.
+     * The platform, as Smart Attribution names it, up to 50 characters.  A name of your own, with no integration_id, makes a custom platform, credited through its utm_sources.
      * @type {string}
      * @memberof SfvbSmartAttributionPlatform
      */
@@ -73,6 +73,12 @@ export interface SfvbSmartAttributionPlatform {
      * @memberof SfvbSmartAttributionPlatform
      */
     platform_type_override?: boolean;
+    /**
+     * Comma separated utm_source values, or utm_source/utm_medium pairs, credited to this platform when nothing in recognized_sources matches the click.  Each part is 1 to 64 characters of a-z, 0-9 and . _ ~ + -; at most 50 entries on a platform and 200 on the storefront.  Not allowed on affiliate network pixel or excluded platforms.  On a write, left out keeps what is stored for the same platform; an empty string clears it.
+     * @type {string}
+     * @memberof SfvbSmartAttributionPlatform
+     */
+    utm_sources?: string;
 }
 
 
@@ -105,6 +111,7 @@ export function SfvbSmartAttributionPlatformFromJSONTyped(json: any, ignoreDiscr
         'originator_percent': !exists(json, 'originator_percent') ? undefined : json['originator_percent'],
         'platform_type': !exists(json, 'platform_type') ? undefined : json['platform_type'],
         'platform_type_override': !exists(json, 'platform_type_override') ? undefined : json['platform_type_override'],
+        'utm_sources': !exists(json, 'utm_sources') ? undefined : json['utm_sources'],
     };
 }
 
@@ -126,6 +133,7 @@ export function SfvbSmartAttributionPlatformToJSON(value?: SfvbSmartAttributionP
         'originator_percent': value.originator_percent,
         'platform_type': value.platform_type,
         'platform_type_override': value.platform_type_override,
+        'utm_sources': value.utm_sources,
     };
 }
 

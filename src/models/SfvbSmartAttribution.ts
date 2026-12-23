@@ -19,6 +19,12 @@ import {
     SfvbSmartAttributionPlatformFromJSONTyped,
     SfvbSmartAttributionPlatformToJSON,
 } from './SfvbSmartAttributionPlatform';
+import {
+    SfvbSmartAttributionRecognizedSource,
+    SfvbSmartAttributionRecognizedSourceFromJSON,
+    SfvbSmartAttributionRecognizedSourceFromJSONTyped,
+    SfvbSmartAttributionRecognizedSourceToJSON,
+} from './SfvbSmartAttributionRecognizedSource';
 
 /**
  * 
@@ -75,17 +81,35 @@ export interface SfvbSmartAttribution {
      */
     mode?: string;
     /**
+     * utm_source values treated as navigation within the storefront's own site, which take no credit.
+     * @type {Array<string>}
+     * @memberof SfvbSmartAttribution
+     */
+    navigation_sources?: Array<string>;
+    /**
      * The global originator credit, 0 to 1.  The three global percentages total exactly 1.
      * @type {number}
      * @memberof SfvbSmartAttribution
      */
     originator_percent?: number;
     /**
+     * The utm_medium values that count as paid for a recognized source with needs_paid_medium.
+     * @type {Array<string>}
+     * @memberof SfvbSmartAttribution
+     */
+    paid_mediums?: Array<string>;
+    /**
      * The configured platforms.
      * @type {Array<SfvbSmartAttributionPlatform>}
      * @memberof SfvbSmartAttribution
      */
     platforms?: Array<SfvbSmartAttributionPlatform>;
+    /**
+     * Every click Smart Attribution recognizes on its own, in the order it checks them.  Click identifiers come first, then sources that need a paid medium, then the rest.  A click none of them match is credited by a platform's utm_sources, or counts as organic.
+     * @type {Array<SfvbSmartAttributionRecognizedSource>}
+     * @memberof SfvbSmartAttribution
+     */
+    recognized_sources?: Array<SfvbSmartAttributionRecognizedSource>;
     /**
      * The storefront this configuration belongs to.
      * @type {number}
@@ -123,8 +147,11 @@ export function SfvbSmartAttributionFromJSONTyped(json: any, ignoreDiscriminator
         'hash_sha256': !exists(json, 'hash_sha256') ? undefined : json['hash_sha256'],
         'lookback_days': !exists(json, 'lookback_days') ? undefined : json['lookback_days'],
         'mode': !exists(json, 'mode') ? undefined : json['mode'],
+        'navigation_sources': !exists(json, 'navigation_sources') ? undefined : json['navigation_sources'],
         'originator_percent': !exists(json, 'originator_percent') ? undefined : json['originator_percent'],
+        'paid_mediums': !exists(json, 'paid_mediums') ? undefined : json['paid_mediums'],
         'platforms': !exists(json, 'platforms') ? undefined : ((json['platforms'] as Array<any>).map(SfvbSmartAttributionPlatformFromJSON)),
+        'recognized_sources': !exists(json, 'recognized_sources') ? undefined : ((json['recognized_sources'] as Array<any>).map(SfvbSmartAttributionRecognizedSourceFromJSON)),
         'storefront_oid': !exists(json, 'storefront_oid') ? undefined : json['storefront_oid'],
     };
 }
@@ -146,8 +173,11 @@ export function SfvbSmartAttributionToJSON(value?: SfvbSmartAttribution | null):
         'hash_sha256': value.hash_sha256,
         'lookback_days': value.lookback_days,
         'mode': value.mode,
+        'navigation_sources': value.navigation_sources,
         'originator_percent': value.originator_percent,
+        'paid_mediums': value.paid_mediums,
         'platforms': value.platforms === undefined ? undefined : ((value.platforms as Array<any>).map(SfvbSmartAttributionPlatformToJSON)),
+        'recognized_sources': value.recognized_sources === undefined ? undefined : ((value.recognized_sources as Array<any>).map(SfvbSmartAttributionRecognizedSourceToJSON)),
         'storefront_oid': value.storefront_oid,
     };
 }

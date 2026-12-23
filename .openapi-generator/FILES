@@ -1364,6 +1364,7 @@ src/models/SfvbSitemapFile.ts
 src/models/SfvbSitemapsResponse.ts
 src/models/SfvbSmartAttribution.ts
 src/models/SfvbSmartAttributionPlatform.ts
+src/models/SfvbSmartAttributionRecognizedSource.ts
 src/models/SfvbSmartAttributionRequest.ts
 src/models/SfvbStepCounts.ts
 src/models/SfvbStepDispatchLog.ts
