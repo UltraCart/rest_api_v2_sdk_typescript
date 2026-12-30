@@ -56,6 +56,18 @@ export interface SfvbApprovalParams {
      */
     content_sha256?: string;
     /**
+     * For coupon.item_batch, how many coupons the batch would change when it was requested.  Set by the server.
+     * @type {number}
+     * @memberof SfvbApprovalParams
+     */
+    coupon_count?: number;
+    /**
+     * For coupon.update and coupon.delete, the coupon.
+     * @type {number}
+     * @memberof SfvbApprovalParams
+     */
+    coupon_oid?: number;
+    /**
      * For sending_domain.delete, the sending domain.
      * @type {string}
      * @memberof SfvbApprovalParams
@@ -85,6 +97,12 @@ export interface SfvbApprovalParams {
      * @memberof SfvbApprovalParams
      */
     item_count?: number;
+    /**
+     * For coupon.item_batch, the code prefix of the coupons it changes.  Set by the server.
+     * @type {string}
+     * @memberof SfvbApprovalParams
+     */
+    merchant_code_prefix?: string;
     /**
      * For item.pricing, the item whose pricing changes.
      * @type {number}
@@ -122,13 +140,13 @@ export interface SfvbApprovalParams {
      */
     redirect_old_url?: string;
     /**
-     * For experiment.start of a url experiment, the hash of the checked experiment approved, for item.pricing, tracking_provider.change and affiliate_network.change the hash of the change, and for smart_attribution.change the hash of the configuration the change would store.  Set by the server.  The gated call must send the same.
+     * For experiment.start of a url experiment, the hash of the checked experiment approved, for item.pricing, tracking_provider.change and affiliate_network.change the hash of the change, and for smart_attribution.change the hash of the configuration the change would store, and for coupon.create and coupon.update the hash of the coupon sent.  Set by the server.  The gated call must send the same.
      * @type {string}
      * @memberof SfvbApprovalParams
      */
     request_sha256?: string;
     /**
-     * For redirect.delete_batch and item.attribute_batch, the plan_hash of the exact rows approved.  Set by the server.  The batch must send rows with this hash.
+     * For redirect.delete_batch, item.attribute_batch and coupon.item_batch, the plan_hash of the exact rows approved.  Set by the server.  The batch must send rows with this hash.
      * @type {string}
      * @memberof SfvbApprovalParams
      */
@@ -244,11 +262,14 @@ export function SfvbApprovalParamsFromJSONTyped(json: any, ignoreDiscriminator: 
         'blog_post_oid': !exists(json, 'blog_post_oid') ? undefined : json['blog_post_oid'],
         'branch_step_uuid': !exists(json, 'branch_step_uuid') ? undefined : json['branch_step_uuid'],
         'content_sha256': !exists(json, 'content_sha256') ? undefined : json['content_sha256'],
+        'coupon_count': !exists(json, 'coupon_count') ? undefined : json['coupon_count'],
+        'coupon_oid': !exists(json, 'coupon_oid') ? undefined : json['coupon_oid'],
         'domain': !exists(json, 'domain') ? undefined : json['domain'],
         'esp_twilio_uuid': !exists(json, 'esp_twilio_uuid') ? undefined : json['esp_twilio_uuid'],
         'experiment_oid': !exists(json, 'experiment_oid') ? undefined : json['experiment_oid'],
         'ip': !exists(json, 'ip') ? undefined : json['ip'],
         'item_count': !exists(json, 'item_count') ? undefined : json['item_count'],
+        'merchant_code_prefix': !exists(json, 'merchant_code_prefix') ? undefined : json['merchant_code_prefix'],
         'merchant_item_oid': !exists(json, 'merchant_item_oid') ? undefined : json['merchant_item_oid'],
         'new_path': !exists(json, 'new_path') ? undefined : json['new_path'],
         'order_ids': !exists(json, 'order_ids') ? undefined : json['order_ids'],
@@ -287,11 +308,14 @@ export function SfvbApprovalParamsToJSON(value?: SfvbApprovalParams | null): any
         'blog_post_oid': value.blog_post_oid,
         'branch_step_uuid': value.branch_step_uuid,
         'content_sha256': value.content_sha256,
+        'coupon_count': value.coupon_count,
+        'coupon_oid': value.coupon_oid,
         'domain': value.domain,
         'esp_twilio_uuid': value.esp_twilio_uuid,
         'experiment_oid': value.experiment_oid,
         'ip': value.ip,
         'item_count': value.item_count,
+        'merchant_code_prefix': value.merchant_code_prefix,
         'merchant_item_oid': value.merchant_item_oid,
         'new_path': value.new_path,
         'order_ids': value.order_ids,

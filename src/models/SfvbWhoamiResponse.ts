@@ -63,6 +63,12 @@ export interface SfvbWhoamiResponse {
      */
     authentication_type?: string;
     /**
+     * True when this token may change coupons, each change with an approval.  Needs can_write, and the UltraCart user behind the token must hold Edit Users or Manage Marketing.  A token with no user is judged on its scopes alone.
+     * @type {boolean}
+     * @memberof SfvbWhoamiResponse
+     */
+    can_edit_coupons?: boolean;
+    /**
      * True when this token may change item data.  Needs can_write, and the UltraCart user behind the token must hold Edit Items.  A token with no user is judged on its scopes alone.
      * @type {boolean}
      * @memberof SfvbWhoamiResponse
@@ -86,6 +92,12 @@ export interface SfvbWhoamiResponse {
      * @memberof SfvbWhoamiResponse
      */
     can_read?: boolean;
+    /**
+     * True when this token may read coupons.  Needs can_read, and the UltraCart user behind the token must hold Edit Users or Manage Marketing, as the coupon pages require.  A token with no user is judged on its scopes alone.
+     * @type {boolean}
+     * @memberof SfvbWhoamiResponse
+     */
+    can_read_coupons?: boolean;
     /**
      * True when this token may read item data - the item, its pricing, pre-order and related items.  Needs can_read, and the UltraCart user behind the token must hold View Items or Edit Items.  A token with no user is judged on its scopes alone.
      * @type {boolean}
@@ -184,10 +196,12 @@ export function SfvbWhoamiResponseFromJSONTyped(json: any, ignoreDiscriminator: 
         'acting_as_user': !exists(json, 'acting_as_user') ? undefined : json['acting_as_user'],
         'application_name': !exists(json, 'application_name') ? undefined : json['application_name'],
         'authentication_type': !exists(json, 'authentication_type') ? undefined : json['authentication_type'],
+        'can_edit_coupons': !exists(json, 'can_edit_coupons') ? undefined : json['can_edit_coupons'],
         'can_edit_items': !exists(json, 'can_edit_items') ? undefined : json['can_edit_items'],
         'can_publish': !exists(json, 'can_publish') ? undefined : json['can_publish'],
         'can_publish_public': !exists(json, 'can_publish_public') ? undefined : json['can_publish_public'],
         'can_read': !exists(json, 'can_read') ? undefined : json['can_read'],
+        'can_read_coupons': !exists(json, 'can_read_coupons') ? undefined : json['can_read_coupons'],
         'can_read_items': !exists(json, 'can_read_items') ? undefined : json['can_read_items'],
         'can_write': !exists(json, 'can_write') ? undefined : json['can_write'],
         'cli_access': !exists(json, 'cli_access') ? undefined : SfvbCliAccessFromJSON(json['cli_access']),
@@ -215,10 +229,12 @@ export function SfvbWhoamiResponseToJSON(value?: SfvbWhoamiResponse | null): any
         'acting_as_user': value.acting_as_user,
         'application_name': value.application_name,
         'authentication_type': value.authentication_type,
+        'can_edit_coupons': value.can_edit_coupons,
         'can_edit_items': value.can_edit_items,
         'can_publish': value.can_publish,
         'can_publish_public': value.can_publish_public,
         'can_read': value.can_read,
+        'can_read_coupons': value.can_read_coupons,
         'can_read_items': value.can_read_items,
         'can_write': value.can_write,
         'cli_access': SfvbCliAccessToJSON(value.cli_access),

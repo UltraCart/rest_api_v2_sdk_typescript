@@ -56,6 +56,18 @@ import {
     SfvbContentTranslationBatchRowToJSON,
 } from './SfvbContentTranslationBatchRow';
 import {
+    SfvbCouponItemBatchRequest,
+    SfvbCouponItemBatchRequestFromJSON,
+    SfvbCouponItemBatchRequestFromJSONTyped,
+    SfvbCouponItemBatchRequestToJSON,
+} from './SfvbCouponItemBatchRequest';
+import {
+    SfvbCouponWrite,
+    SfvbCouponWriteFromJSON,
+    SfvbCouponWriteFromJSONTyped,
+    SfvbCouponWriteToJSON,
+} from './SfvbCouponWrite';
+import {
     SfvbExperimentStartRequest,
     SfvbExperimentStartRequestFromJSON,
     SfvbExperimentStartRequestFromJSONTyped,
@@ -182,6 +194,18 @@ export interface SfvbApprovalCreateRequest {
      * @memberof SfvbApprovalCreateRequest
      */
     content_translation_rows?: Array<SfvbContentTranslationBatchRow>;
+    /**
+     * 
+     * @type {SfvbCouponItemBatchRequest}
+     * @memberof SfvbApprovalCreateRequest
+     */
+    coupon_item_batch?: SfvbCouponItemBatchRequest;
+    /**
+     * 
+     * @type {SfvbCouponWrite}
+     * @memberof SfvbApprovalCreateRequest
+     */
+    coupon_write?: SfvbCouponWrite;
     /**
      * Optional.  The email of a colleague on this account who should decide the request instead of the person who signed in.  They must hold an admin permission that covers the action; they get an email with a link and decide with their own authenticator code.  Any colleague who can't be used is refused with sfvb.delegate_not_allowed, for every reason alike.  The approval stays yours to poll and use.
      * @type {string}
@@ -341,7 +365,11 @@ export const SfvbApprovalCreateRequestActionEnum = {
     StorefrontCacheFlush: 'storefront_cache.flush',
     CliLocation: 'cli.location',
     ContentTranslationBatch: 'content.translation_batch',
-    OrderPiiRead: 'order.pii_read'
+    OrderPiiRead: 'order.pii_read',
+    CouponCreate: 'coupon.create',
+    CouponUpdate: 'coupon.update',
+    CouponDelete: 'coupon.delete',
+    CouponItemBatch: 'coupon.item_batch'
 } as const;
 export type SfvbApprovalCreateRequestActionEnum = typeof SfvbApprovalCreateRequestActionEnum[keyof typeof SfvbApprovalCreateRequestActionEnum];
 
@@ -371,6 +399,8 @@ export function SfvbApprovalCreateRequestFromJSONTyped(json: any, ignoreDiscrimi
         'comms_settings': !exists(json, 'comms_settings') ? undefined : SfvbCommsSettingsUpdateRequestFromJSON(json['comms_settings']),
         'content': !exists(json, 'content') ? undefined : json['content'],
         'content_translation_rows': !exists(json, 'content_translation_rows') ? undefined : ((json['content_translation_rows'] as Array<any>).map(SfvbContentTranslationBatchRowFromJSON)),
+        'coupon_item_batch': !exists(json, 'coupon_item_batch') ? undefined : SfvbCouponItemBatchRequestFromJSON(json['coupon_item_batch']),
+        'coupon_write': !exists(json, 'coupon_write') ? undefined : SfvbCouponWriteFromJSON(json['coupon_write']),
         'delegate_email': !exists(json, 'delegate_email') ? undefined : json['delegate_email'],
         'experiment_start': !exists(json, 'experiment_start') ? undefined : SfvbExperimentStartRequestFromJSON(json['experiment_start']),
         'flow_backfill': !exists(json, 'flow_backfill') ? undefined : SfvbFlowBackfillRequestFromJSON(json['flow_backfill']),
@@ -408,6 +438,8 @@ export function SfvbApprovalCreateRequestToJSON(value?: SfvbApprovalCreateReques
         'comms_settings': SfvbCommsSettingsUpdateRequestToJSON(value.comms_settings),
         'content': value.content,
         'content_translation_rows': value.content_translation_rows === undefined ? undefined : ((value.content_translation_rows as Array<any>).map(SfvbContentTranslationBatchRowToJSON)),
+        'coupon_item_batch': SfvbCouponItemBatchRequestToJSON(value.coupon_item_batch),
+        'coupon_write': SfvbCouponWriteToJSON(value.coupon_write),
         'delegate_email': value.delegate_email,
         'experiment_start': SfvbExperimentStartRequestToJSON(value.experiment_start),
         'flow_backfill': SfvbFlowBackfillRequestToJSON(value.flow_backfill),
